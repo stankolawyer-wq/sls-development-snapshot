@@ -19,14 +19,15 @@
   "sources": {
     "allowed": [
       "case",
-      "client"
+      "client",
+      "contract",
+      "service"
     ],
-    "required": true,
     "priority": [
       "case",
-      "client",
       "manual"
     ],
+    "required": true,
     "allow_manual": true
   },
   "output": {
@@ -587,12 +588,13 @@
       "required": true,
       "default": "позивач та його представник",
       "name": "participant.reference_plural",
-      "editable": true,
+      "editable": false,
       "validation": {},
       "autofill": [],
       "visible_if": "",
       "readonly_when_autofilled": false,
-      "marker": "{{participant.reference_plural}}"
+      "marker": "{{participant.reference_plural}}",
+      "show_in_workspace": false
     },
     {
       "key": "participant.reference_dative",
@@ -602,12 +604,13 @@
       "required": true,
       "default": "позивачу та його представнику",
       "name": "participant.reference_dative",
-      "editable": true,
+      "editable": false,
       "validation": {},
       "autofill": [],
       "visible_if": "",
       "readonly_when_autofilled": false,
-      "marker": "{{participant.reference_dative}}"
+      "marker": "{{participant.reference_dative}}",
+      "show_in_workspace": false
     },
     {
       "key": "participant.reference_instrumental",
@@ -617,12 +620,13 @@
       "required": true,
       "default": "позивачем та його представником",
       "name": "participant.reference_instrumental",
-      "editable": true,
+      "editable": false,
       "validation": {},
       "autofill": [],
       "visible_if": "",
       "readonly_when_autofilled": false,
-      "marker": "{{participant.reference_instrumental}}"
+      "marker": "{{participant.reference_instrumental}}",
+      "show_in_workspace": false
     },
     {
       "key": "case.claim_support_text",
@@ -934,7 +938,8 @@
           ],
           "visible_if": "",
           "readonly_when_autofilled": false,
-          "validation": {}
+          "validation": {},
+          "default": "не має зареєстрованого Електронного кабінету в підсистемі Електронний суд ЄСІТС"
         },
         {
           "key": "representative.role_label",
@@ -1129,39 +1134,48 @@
           "name": "participant.reference_plural",
           "label": "Заявник і представник — називний відмінок",
           "type": "text",
-          "required": true,
-          "editable": true,
+          "required": false,
+          "editable": false,
           "marker": "{{participant.reference_plural}}",
           "autofill": [],
           "visible_if": "",
           "readonly_when_autofilled": false,
-          "validation": {}
+          "validation": {},
+          "show_in_workspace": false,
+          "default": "заявник і представник",
+          "initial": "заявник і представник"
         },
         {
           "key": "participant.reference_dative",
           "name": "participant.reference_dative",
           "label": "Заявник і представник — давальний відмінок",
           "type": "text",
-          "required": true,
-          "editable": true,
+          "required": false,
+          "editable": false,
           "marker": "{{participant.reference_dative}}",
           "autofill": [],
           "visible_if": "",
           "readonly_when_autofilled": false,
-          "validation": {}
+          "validation": {},
+          "show_in_workspace": false,
+          "default": "заявнику і представнику",
+          "initial": "заявнику і представнику"
         },
         {
           "key": "participant.reference_instrumental",
           "name": "participant.reference_instrumental",
           "label": "Заявник і представник — орудний відмінок",
           "type": "text",
-          "required": true,
-          "editable": true,
+          "required": false,
+          "editable": false,
           "marker": "{{participant.reference_instrumental}}",
           "autofill": [],
           "visible_if": "",
           "readonly_when_autofilled": false,
-          "validation": {}
+          "validation": {},
+          "show_in_workspace": false,
+          "default": "заявником і представником",
+          "initial": "заявником і представником"
         },
         {
           "key": "case.claim_support_text",
@@ -1378,7 +1392,7 @@
         "field": "participant.reference_dative",
         "transform": "",
         "type": "text",
-        "required": true
+        "required": false
       },
       "{{participant.reference_instrumental}}": {
         "status": "mapped",
@@ -1386,7 +1400,7 @@
         "field": "participant.reference_instrumental",
         "transform": "",
         "type": "text",
-        "required": true
+        "required": false
       },
       "{{participant.reference_plural}}": {
         "status": "mapped",
@@ -1394,7 +1408,7 @@
         "field": "participant.reference_plural",
         "transform": "",
         "type": "text",
-        "required": true
+        "required": false
       },
       "{{representative.address}}": {
         "status": "mapped",

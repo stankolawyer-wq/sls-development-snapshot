@@ -1,0 +1,24 @@
+{% extends "sls_document_studio/base.html" %}
+{% load static %}
+{% block title %}Поля сценарію — SLS{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'sls_document_engine/documents_platform.css' %}?v=1.1">
+<div class="dp-shell" id="fields-editor"
+ data-save-url="{% url 'sls_document_engine:documents_fields_editor' scenario_code %}">
+<header class="dp-page-head">
+  <div><span>SLS DOCUMENTS · FIELD EDITOR</span><h1>{{ scenario_title }}</h1>
+  <p>Керуйте полями робочої форми без редагування JSON.</p></div>
+  <a href="{% url 'sls_document_engine:documents_library' %}">← Бібліотека</a>
+</header>
+<div class="fe-toolbar">
+  <button type="button" id="fe-add-group">＋ Група</button>
+  <button type="button" id="fe-save">Зберегти поля</button>
+</div>
+<div class="dp-note"><b>Безпечне правило:</b> поле, маркер якого є у DOCX, не видаляється — його можна приховати з робочої форми. Видаляти можна лише додані допоміжні поля без DOCX-маркера.</div>
+<div id="fe-groups"></div>
+<div id="fe-status"></div>
+<script type="application/json" id="fe-data">{{ groups_json|safe }}</script>
+<script type="application/json" id="fe-types">{{ field_types_json|safe }}</script>
+</div>
+<script src="{% static 'sls_document_engine/documents_fields_editor.js' %}?v=1.0"></script>
+{% endblock %}

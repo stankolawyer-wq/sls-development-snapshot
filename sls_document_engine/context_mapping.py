@@ -241,6 +241,42 @@ def build_canonical_context(
     _put(ctx, report, "court.address", getattr(case, "court_address", "") if case else "", "case.court_address")
     _put(ctx, report, "judge.full_name", getattr(case, "judge_name", "") if case else "", "case.judge_name")
 
+    # Scenario compatibility aliases.
+    # Current scenarios were created at different stages and use both the
+    # canonical vocabulary (court.name, client.full_name) and older nested
+    # paths (case.court.name, case.client.full_name). Keep one source of truth
+    # while exposing every supported read alias.
+    alias_pairs = {
+        "case.court.name": "court.name",
+        "case.court_name": "court.name",
+        "case.court.address": "court.address",
+        "case.court_address": "court.address",
+        "case.judge.full_name": "judge.full_name",
+        "case.judge_name": "judge.full_name",
+        "case.judge": "judge.full_name",
+        "case.court_case_number": "case.number",
+        "case.client.full_name": "client.full_name",
+        "case.client.address": "client.address",
+        "case.client.registered_address": "client.registered_address",
+        "case.client.birth_date": "client.birth_date",
+        "case.client.birth_date_text": "client.birth_date_text",
+        "case.client.tax_number": "client.tax_number",
+        "case.client.phone": "client.phone",
+        "case.client.email": "client.email",
+        "case.client.e_court_status": "client.e_court_status",
+        "contract.client.full_name": "client.full_name",
+        "contract.client.address": "client.address",
+        "contract.client.registered_address": "client.registered_address",
+        "contract.client.birth_date": "client.birth_date",
+        "contract.client.birth_date_text": "client.birth_date_text",
+        "contract.client.tax_number": "client.tax_number",
+        "contract.client.phone": "client.phone",
+        "contract.client.email": "client.email",
+        "contract.client.e_court_status": "client.e_court_status",
+    }
+    for alias, canonical in alias_pairs.items():
+        ctx[alias] = ctx.get(canonical, "")
+
     # Hearing aliases used by current and future scenarios.
     hearing_date = getattr(hearing, "hearing_date", None) if hearing else (getattr(case, "next_hearing", None) if case else None)
     hearing_time = getattr(hearing, "hearing_time", None) if hearing else None

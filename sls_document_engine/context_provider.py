@@ -384,7 +384,9 @@ def apply_scenario_autofill(scenario_code: str, object_type: str, obj: Any) -> D
                 value = candidate
                 break
         if value is None:
-            value = source.get(key, field.get("initial", ""))
+            value = source.get(key)
+        if value in (None, "", [], {}):
+            value = field.get("default", field.get("initial", ""))
         result[key] = value
     # Keep all canonical values available to computed render rules.
     result.update({k: v for k, v in source.items() if k not in result})

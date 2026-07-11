@@ -78,6 +78,7 @@ def _workspace_scenario_payload(scenario: Mapping[str, Any], initial: Mapping[st
             _serialize_field(field, initial)
             for field in group.get("fields") or []
             if str(field.get("type") or "") not in {"hidden", "static_block"}
+            and field.get("show_in_workspace", field.get("ui_hidden") is not True) is not False
         ]
         if fields:
             groups.append({
@@ -107,7 +108,12 @@ def _merge_values(scenario: Mapping[str, Any], initial: Mapping[str, Any], suppl
         if field_type in {"boolean", "checkbox"}:
             result[key] = bool(supplied.get(key, False))
         elif key in supplied:
-            result[key] = supplied.get(key)
+            submitted = supplied.get(key)
+            # Browser forms submit empty strings for fields the user did not
+            # touch. Preserve a non-empty SLS/autofill/default value instead
+            # of silently replacing it with an empty string.
+            if submitted not in (None, "") or result.get(key) in (None, ""):
+                result[key] = submitted
     # Preserve any explicit renderer values sent by future workspace versions.
     for key, value in supplied.items():
         if key not in result and not str(key).startswith("_"):
@@ -115,10 +121,92 @@ def _merge_values(scenario: Mapping[str, Any], initial: Mapping[str, Any], suppl
     return result
 
 
+def _project_form_values_to_render_paths(
+    scenario: Mapping[str, Any],
+    data: dict[str, Any],
+) -> dict[str, Any]:
+    """Make explicit Smart Form values authoritative for rendering.
+
+    Historical scenarios can expose a form key such as ``court.address`` while
+    their render mapping still points to ``case.court.address``.  The form key
+    is the value the user edited, so copy it to every render source attached to
+    the same DOCX marker.  This is generic and applies to all scenarios.
+    """
+    result = dict(data)
+    marker_to_form_key: dict[str, str] = {}
+    for field in iter_fields(scenario):
+        key = str(field.get("key") or "").strip()
+        marker = str(field.get("marker") or ("{{" + key + "}}" if key else "")).strip()
+        if key and marker:
+            marker_to_form_key[marker] = key
+
+    render = scenario.get("render", {}) or {}
+    scalars = render.get("scalars", {}) or {}
+    if isinstance(scalars, Mapping):
+        for marker, mapping in scalars.items():
+            form_key = marker_to_form_key.get(str(marker).strip())
+            if not form_key or form_key not in result:
+                continue
+            form_value = result.get(form_key)
+            if form_value in (None, ""):
+                continue
+            if isinstance(mapping, Mapping):
+                render_path = str(
+                    mapping.get("field")
+                    or mapping.get("path")
+                    or mapping.get("source_field")
+                    or ""
+                ).strip()
+            else:
+                render_path = str(mapping or "").strip()
+            if render_path:
+                result[render_path] = form_value
+
+    for item in render.get("blocks", []) or []:
+        if not isinstance(item, Mapping):
+            continue
+        marker = str(item.get("marker") or "").strip()
+        form_key = marker_to_form_key.get(marker)
+        if not form_key or form_key not in result:
+            continue
+        form_value = result.get(form_key)
+        if form_value in (None, ""):
+            continue
+        render_path = str(
+            item.get("field")
+            or item.get("path")
+            or item.get("source_field")
+            or item.get("source")
+            or ""
+        ).strip()
+        if render_path:
+            result[render_path] = form_value
+
+    return result
+
+
+def _field_visible_in_workspace(field: Mapping[str, Any]) -> bool:
+    """Return whether the field is an editable part of the daily Workspace."""
+    field_type = str(field.get("type") or "")
+    if field_type in {"hidden", "static_block"}:
+        return False
+    if field.get("show_in_workspace") is False:
+        return False
+    if field.get("ui_hidden") is True:
+        return False
+    return True
+
+
 def _validate_required(scenario: Mapping[str, Any], data: Mapping[str, Any]) -> list[dict[str, str]]:
+    """Validate only user-facing required fields.
+
+    Hidden/service fields are configuration values, not fields the user can
+    fill in Workspace. Their readiness belongs to scenario validation and the
+    render guard, not to the daily form validation.
+    """
     errors = []
     for field in iter_fields(scenario):
-        if not field.get("required"):
+        if not field.get("required") or not _field_visible_in_workspace(field):
             continue
         key = str(field.get("key") or "")
         value = data.get(key)
@@ -221,6 +309,7 @@ def _generate(request, *, preview: bool):
         return JsonResponse({"ok": False, "message": "Оберіть джерело SLS."}, status=400)
     initial = apply_scenario_autofill(code, object_type, source_obj)
     data = _merge_values(scenario, initial, supplied)
+    data = _project_form_values_to_render_paths(scenario, data)
     errors = _validate_required(scenario, data)
     if errors:
         return JsonResponse({

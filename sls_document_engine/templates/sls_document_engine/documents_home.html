@@ -1,0 +1,12 @@
+{% extends "sls_document_studio/base.html" %}{% load static %}
+{% block title %}Документи — SLS{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'sls_document_engine/documents_platform.css' %}?v=1.0">
+<div class="dp-shell">
+<header class="dp-hero"><div><span>SLS DOCUMENT PLATFORM · FINAL 1.0</span><h1>Документи</h1><p>Завершений модуль: створення документів, бібліотека, AI-assisted Builder, редактор сценаріїв, Preview та генерація.</p></div><a class="dp-primary" href="{% url 'sls_document_engine:documents_create' %}">＋ Створити документ</a></header>
+<nav class="dp-nav"><a class="active" href="{% url 'sls_document_engine:documents_home' %}">Огляд</a><a href="{% url 'sls_document_engine:documents_create' %}">Створити</a><a href="{% url 'sls_document_engine:documents_library' %}">Бібліотека</a>{% if is_designer %}<a href="{% url 'sls_document_engine:documents_builder' %}">AI Builder</a>{% endif %}<a href="{% url 'sls_document_engine:documents_generated' %}">Згенеровані</a>{% if is_designer %}<a href="{% url 'sls_document_engine:documents_settings' %}">Налаштування</a>{% endif %}</nav>
+<section class="dp-stats"><div><b>{{ active_count }}</b><span>Активні шаблони</span></div><div><b>{{ ready_count }}</b><span>Готові до генерації</span></div><div><b>{{ diagnostics.summary.scenarios_with_errors }}</b><span>З помилками</span></div><div><b>{{ diagnostics.summary.scenarios_with_unmapped }}</b><span>Unmapped</span></div></section>
+<section class="dp-actions"><a href="{% url 'sls_document_engine:documents_create' %}"><b>Створити документ</b><span>Шаблон, джерело SLS, Smart Form, Preview і DOCX.</span></a><a href="{% url 'sls_document_engine:documents_library' %}"><b>Бібліотека шаблонів</b><span>Усі типи документів, версії та статус готовності.</span></a>{% if is_designer %}<a href="{% url 'sls_document_engine:documents_builder' %}"><b>AI-assisted Builder</b><span>DOCX → markers → mapping → Smart Form → draft scenario.</span></a>{% endif %}</section>
+<section class="dp-card"><div class="dp-card-head"><div><h2>Готові документи</h2><p>Шаблони одразу доступні у робочому режимі.</p></div></div><div class="dp-template-grid">{% for item in items %}<a href="{% url 'sls_document_engine:workspace' %}?scenario={{ item.code }}"><strong>{{ item.title }}</strong><span>{{ item.category }} · v{{ item.version }}</span><small>{{ item.field_count }} полів · {{ item.status }}</small></a>{% empty %}<p>Шаблонів немає.</p>{% endfor %}</div></section>
+
+</div>{% endblock %}

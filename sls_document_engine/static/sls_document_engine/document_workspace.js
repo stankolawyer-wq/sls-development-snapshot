@@ -21,7 +21,7 @@ async function generate(preview){collect();status(preview?'Створення Pr
 document.querySelectorAll('.dw-scenario-card').forEach(b=>b.onclick=()=>selectScenario(b.dataset.scenario));
 document.querySelectorAll('.dw-back').forEach(b=>b.onclick=()=>show(+b.dataset.back));
 $('dw-search').onclick=search;$('dw-source-query').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();search()}};
-$('dw-to-preview').onclick=()=>{if(!$('dw-form').reportValidity())return;buildSummary();show(4)};
+$('dw-to-preview').onclick=()=>{let form=$('dw-form'),invalid=[...form.querySelectorAll(':invalid')].filter(el=>el.offsetParent!==null&&!el.disabled);if(invalid.length){let first=invalid[0],label=first.closest('label')?.childNodes?.[0]?.textContent?.trim()||first.name||'обов’язкове поле';first.focus();status(`Заповніть обов’язкове поле: ${label}`,true);first.reportValidity();return}buildSummary();status('Дані форми перевірено.');show(4)};
 $('dw-preview').onclick=()=>generate(true);$('dw-generate').onclick=()=>generate(false);
 (async()=>{let code=app.dataset.initialScenario;if(code){await selectScenario(code);let type=app.dataset.initialObjectType,id=app.dataset.initialObjectId;if(type&&id){objectType=type;await chooseSource(id,'')}}})();
 })();

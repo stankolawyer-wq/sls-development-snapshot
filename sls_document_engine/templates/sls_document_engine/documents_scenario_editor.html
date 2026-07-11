@@ -1,0 +1,88 @@
+{% extends "sls_document_studio/base.html" %}
+{% load static %}
+{% block title %}Редактор сценарію — SLS{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'sls_document_engine/documents_platform.css' %}?v=5.5d">
+<div class="dp-shell" id="scenario-editor"
+ data-save-url="{% url 'sls_document_engine:documents_scenario_editor' scenario_code %}"
+ data-template-url="{% url 'sls_document_engine:documents_replace_template' scenario_code %}"
+ data-mapping-url="{% url 'sls_document_engine:documents_mapping_inspector' scenario_code %}"
+ data-context-url="{% url 'sls_document_engine:documents_context_inspector' scenario_code %}"
+ data-explain-url="{% url 'sls_document_engine:documents_explain_field' scenario_code %}"
+ data-fields-url="{% url 'sls_document_engine:documents_fields_editor' scenario_code %}">
+<header class="dp-page-head">
+  <div><span>SLS DOCUMENTS · SCENARIO EDITOR</span><h1>{{ document.title }}</h1><p>{{ scenario_code }} · {{ document.template }}</p></div>
+  <div class="dp-head-actions"><a href="{% url 'sls_document_engine:documents_library' %}">← Бібліотека</a><a class="dp-primary" href="{% url 'sls_document_engine:workspace' %}?scenario={{ scenario_code }}">Створити документ</a></div>
+</header>
+<nav class="dp-editor-tabs">
+  <button class="active" data-tab="general">Загальні</button>
+  <button data-tab="template">DOCX</button>
+  <button data-tab="form">Smart Form</button>
+  <button data-tab="mapping">Mapping</button>
+  <button data-tab="inspector">Context / Render</button>
+  <button data-tab="versions">Версії</button>
+</nav>
+<div class="dp-editor-status" id="editor-status">Сценарій завантажено.</div>
+
+<section class="dp-editor-panel active" data-panel="general">
+  <div class="dp-editor-grid">
+    <label>Назва<input id="ed-title" value="{{ document.title|escape }}"></label>
+    <label>Категорія<input id="ed-category" value="{{ document.category|escape }}"></label>
+    <label>Версія<input id="ed-version" value="{{ document.version|default:'1.0'|escape }}"></label>
+    <label>Статус<select id="ed-status"><option value="draft">draft</option><option value="active">active</option><option value="archived">archived</option></select></label>
+    <label class="wide">Опис<textarea id="ed-description" rows="4">{{ document.description }}</textarea></label>
+    <fieldset class="wide"><legend>Дозволені джерела</legend>
+      <label class="dp-inline"><input type="checkbox" name="allowed-source" value="case" {% if "case" in definition.sources.allowed %}checked{% endif %}>case</label>
+      <label class="dp-inline"><input type="checkbox" name="allowed-source" value="client" {% if "client" in definition.sources.allowed %}checked{% endif %}>client</label>
+      <label class="dp-inline"><input type="checkbox" name="allowed-source" value="contract" {% if "contract" in definition.sources.allowed %}checked{% endif %}>contract</label>
+      <label class="dp-inline"><input type="checkbox" name="allowed-source" value="service" {% if "service" in definition.sources.allowed %}checked{% endif %}>service</label>
+    </fieldset>
+  </div>
+  <div class="dp-editor-actions"><button id="save-general" type="button">Зберегти налаштування</button></div>
+</section>
+
+<section class="dp-editor-panel" data-panel="template">
+  <div class="dp-card">
+    <h2>Канонічний DOCX</h2>
+    <p>{{ document.template }}</p>
+    <p>Маркерів: <b>{{ marker_count }}</b></p>
+    <input id="replace-template-file" type="file" accept=".docx">
+    <button id="replace-template" type="button">Замінити й просканувати</button>
+  </div>
+</section>
+
+<section class="dp-editor-panel" data-panel="form">
+  <div class="dp-card">
+    <h2>Smart Form Designer</h2>
+    <p>Поля, групи, порядок, visibility, required, editable та типи редагуються в інтегрованому редакторі.</p>
+    <a class="dp-primary" href="{% url 'sls_document_engine:documents_fields_editor' scenario_code %}">Відкрити редактор полів</a>
+  </div>
+</section>
+
+<section class="dp-editor-panel" data-panel="mapping">
+  <div class="dp-card">
+    <div class="dp-card-head"><div><h2>Render Inspector</h2><p>Marker → source → field → status.</p></div><button id="refresh-mapping" type="button">Оновити</button></div>
+    <div class="dp-inspector-table" id="mapping-table">
+      {% for row in marker_rows %}
+      <div class="dp-inspector-row"><code>{{ row.marker }}</code><span>{{ row.source|default:"unknown" }} → {{ row.field|default:"—" }}</span><b class="{{ row.status }}">{{ row.status }}</b><button type="button" data-explain-marker="{{ row.marker }}" data-status="{{ row.status }}" data-source="{{ row.source }}" data-field="{{ row.field }}">Пояснити</button></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="dp-editor-panel" data-panel="inspector">
+  <div class="dp-card">
+    <h2>Context / Render Inspector</h2>
+    <p>Оберіть реальний об’єкт SLS за типом та ID. Inspector покаже resolved/unresolved значення без генерації DOCX.</p>
+    <div class="dp-inspector-controls"><select id="inspect-type"><option value="case">case</option><option value="client">client</option><option value="contract">contract</option><option value="service">service</option></select><input id="inspect-id" placeholder="ID об’єкта"><button id="run-inspector" type="button">Побудувати</button></div>
+    <div id="context-results"></div>
+  </div>
+</section>
+
+<section class="dp-editor-panel" data-panel="versions">
+  <div class="dp-card"><h2>Історія версій</h2><div class="dp-version-list">{% for version in versions %}<div><b>{{ version.created }}</b><span>{{ version.title }}</span></div>{% empty %}<p>Попередніх версій немає.</p>{% endfor %}</div></div>
+</section>
+</div>
+<script>window.SLS_EDITOR_STATUS="{{ document.status|escapejs }}";</script>
+<script src="{% static 'sls_document_engine/documents_scenario_editor.js' %}?v=5.5d"></script>
+{% endblock %}
