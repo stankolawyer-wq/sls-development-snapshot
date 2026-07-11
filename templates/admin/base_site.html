@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}SLS – Stanko Legal System{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'sls/css/sls-ui.css' %}">
+{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<script defer src="{% static 'sls/js/sls-wizard.js' %}"></script>
+{% endblock %}
+
+{% block branding %}
+<div class="sls-brand">
+    <a class="sls-mark" href="/">SLS</a>
+    <div class="sls-brand-text">
+        <h1 id="site-name"><a href="/admin/">SLS – Stanko Legal System</a></h1>
+        <div class="sls-version">Stanko Legal System · Design System 5.0</div>
+    </div>
+</div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

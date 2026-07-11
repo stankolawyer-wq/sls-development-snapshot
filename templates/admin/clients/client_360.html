@@ -1,0 +1,181 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Client 360 — {{ client.subject_name }}{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'sls/css/sls-ui.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="sls-360">
+    <section class="sls-360-hero">
+        <div class="sls-360-avatar">{{ client.subject_name|slice:":1" }}</div>
+        <div class="sls-360-main">
+            <div class="sls-360-kicker">Client 360 · Єдина картка клієнта</div>
+            <h1>{{ client.subject_name }}</h1>
+            <div class="sls-360-meta">
+                <span>📁 Досьє {{ client.dossier_number }}</span>
+                <span>👤 {{ client.get_client_type_display }}</span>
+                {% if client.phone %}<span>☎ {{ client.phone }}</span>{% endif %}
+                {% if client.email %}<span>✉ {{ client.email }}</span>{% endif %}
+            </div>
+        </div>
+        <div class="sls-360-actions">
+            <a class="button" href="/admin/clients/client/{{ client.pk }}/change/">✏️ Редагувати досьє</a>
+            <a class="button" href="/admin/contracts/contract/add/?client={{ client.pk }}">📑 Новий договір</a>
+            <a class="button" href="/admin/intakes/intake/add/?client={{ client.pk }}">📥 Нове звернення</a>
+            <a class="button" href="/admin/payments/payment/add/?client={{ client.pk }}">💰 Новий платіж</a>
+        </div>
+    </section>
+
+    <section class="sls-360-kpis">
+        <div class="sls-360-kpi"><div>Нараховано</div><strong>{{ total_amount }} грн</strong></div>
+        <div class="sls-360-kpi green"><div>Сплачено</div><strong>{{ total_paid }} грн</strong></div>
+        <div class="sls-360-kpi {% if debt %}red{% else %}green{% endif %}"><div>Борг</div><strong>{% if debt %}{{ debt }} грн{% else %}Оплачено{% endif %}</strong></div>
+        <div class="sls-360-kpi"><div>Судові справи</div><strong>{{ cases|length }}</strong></div>
+        <div class="sls-360-kpi"><div>Звернення</div><strong>{{ intakes|length }}</strong></div>
+        <div class="sls-360-kpi"><div>Завдання</div><strong>{{ tasks|length }}</strong></div>
+    </section>
+
+    <div class="sls-360-grid">
+        <div class="sls-360-left">
+            <section class="sls-360-panel">
+                <h2>🧭 Хронологія клієнта</h2>
+                <div class="sls-360-timeline">
+                    {% for item in timeline %}
+                    <a class="sls-360-timeline-item" {% if item.url %}href="{{ item.url }}"{% endif %}>
+                        <span class="sls-360-timeline-icon">{{ item.icon }}</span>
+                        <span class="sls-360-timeline-body">
+                            <strong>{{ item.date }}</strong>
+                            <b>{{ item.title }}</b>
+                            <em>{{ item.subtitle }}</em>
+                        </span>
+                    </a>
+                    {% empty %}
+                    <div class="sls-360-empty">Хронологія ще порожня.</div>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="sls-360-panel">
+                <h2>⚖ Судові справи</h2>
+                <table class="sls-table">
+                    <tr><th>№ SLS</th><th>Судова справа</th><th>Предмет</th><th>Стадія</th><th>Статус</th></tr>
+                    {% for case in cases %}
+                    <tr>
+                        <td><a class="sls-pill" href="/admin/cases/case/{{ case.pk }}/change/">{{ case.case_code }}</a></td>
+                        <td>{{ case.court_case_number|default:"—" }}</td>
+                        <td><a class="sls-link" href="/admin/cases/case/{{ case.pk }}/change/">{{ case.subject }}</a></td>
+                        <td>{{ case.get_stage_display }}</td>
+                        <td>{{ case.get_archive_status_display }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="sls-empty">Судових справ ще немає.</td></tr>
+                    {% endfor %}
+                </table>
+            </section>
+
+            <section class="sls-360-panel">
+                <h2>💰 Фінансова історія</h2>
+                <table class="sls-table">
+                    <tr><th>Дата</th><th>Призначення</th><th>Об'єкт</th><th>Сума</th><th>Статус</th></tr>
+                    {% for payment in payments %}
+                    <tr>
+                        <td><a class="sls-link" href="/admin/payments/payment/{{ payment.pk }}/change/">{{ payment.payment_date }}</a></td>
+                        <td>{{ payment.get_payment_type_display }}</td>
+                        <td>{% if payment.related_object_admin_url %}<a class="sls-pill" href="{{ payment.related_object_admin_url }}">{{ payment.related_object_label }}</a>{% else %}{{ payment.related_object_label }}{% endif %}</td>
+                        <td><strong>{{ payment.amount }} грн</strong></td>
+                        <td>{% if payment.status == "paid" %}<span class="sls-status-paid">✅ Оплачено</span>{% else %}<span class="sls-status-unpaid">⏳ Не оплачено</span>{% endif %}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="sls-empty">Платежів ще немає.</td></tr>
+                    {% endfor %}
+                </table>
+            </section>
+
+            <section class="sls-360-panel">
+                <h2>📄 Документи</h2>
+                <div class="sls-360-two-columns">
+                    <div>
+                        <h3>Документи досьє</h3>
+                        <ul class="sls-360-list">
+                            {% for doc in client_documents %}
+                            <li>{% if doc.file %}<a class="sls-link" href="{{ doc.file.url }}" target="_blank">{{ doc.title }}</a>{% else %}{{ doc.title }}{% endif %}<span>{{ doc.get_document_type_display }}</span></li>
+                            {% empty %}<li class="sls-360-empty">Немає документів досьє.</li>{% endfor %}
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Документи справ</h3>
+                        <ul class="sls-360-list">
+                            {% for doc in case_documents %}
+                            <li>{% if doc.file %}<a class="sls-link" href="{{ doc.file.url }}" target="_blank">{{ doc.title }}</a>{% else %}{{ doc.title }}{% endif %}<span>{{ doc.case.case_code }} · {{ doc.get_document_type_display }}</span></li>
+                            {% empty %}<li class="sls-360-empty">Немає документів судових справ.</li>{% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="sls-360-right">
+            <section class="sls-360-panel compact">
+                <h2>👤 Дані клієнта</h2>
+                <dl class="sls-360-dl">
+                    <dt>Тип</dt><dd>{{ client.get_client_type_display }}</dd>
+                    {% if client.subject_identifier %}<dt>Ідентифікатор</dt><dd>{{ client.subject_identifier }}</dd>{% endif %}
+                    {% if client.birth_date %}<dt>Дата народження</dt><dd>{{ client.birth_date }}</dd>{% endif %}
+                    {% if client.passport %}<dt>Паспорт</dt><dd>{{ client.passport }}</dd>{% endif %}
+                    {% if client.phone_extra %}<dt>Дод. телефон</dt><dd>{{ client.phone_extra }}</dd>{% endif %}
+                    {% if client.source %}<dt>Джерело</dt><dd>{{ client.get_source_display }}</dd>{% endif %}
+                </dl>
+            </section>
+
+            <section class="sls-360-panel compact">
+                <h2>📥 Звернення</h2>
+                <ul class="sls-360-list">
+                    {% for intake in intakes %}
+                    <li><a class="sls-link" href="/admin/intakes/intake/{{ intake.pk }}/change/">{{ intake.code }} — {{ intake.title }}</a><span>{{ intake.date }} · {{ intake.intake_type_display_extended }}</span></li>
+                    {% empty %}<li class="sls-360-empty">Звернень ще немає.</li>{% endfor %}
+                </ul>
+            </section>
+
+            <section class="sls-360-panel compact">
+                <h2>📑 Договори</h2>
+                <ul class="sls-360-list">
+                    {% for contract in contracts %}
+                    <li><a class="sls-link" href="/admin/contracts/contract/{{ contract.pk }}/change/">{{ contract.contract_code }}</a><span>{{ contract.contract_date }} · {{ contract.get_status_display }}</span></li>
+                    {% empty %}<li class="sls-360-empty">Договорів ще немає.</li>{% endfor %}
+                </ul>
+            </section>
+
+            <section class="sls-360-panel compact">
+                <h2>✅ Завдання</h2>
+                <ul class="sls-360-list">
+                    {% for task in tasks %}
+                    <li><a class="sls-link" href="/admin/tasks/task/{{ task.pk }}/change/">{{ task.title }}</a><span>{{ task.deadline|default:"без строку" }} · {{ task.get_status_display }}</span></li>
+                    {% empty %}<li class="sls-360-empty">Завдань немає.</li>{% endfor %}
+                </ul>
+            </section>
+
+            <section class="sls-360-panel compact">
+                <h2>📅 Найближчі події</h2>
+                <ul class="sls-360-list">
+                    {% for event in events %}
+                    <li>{% if event.admin_change_url %}<a class="sls-link" href="{{ event.admin_change_url }}">{{ event.title }}</a>{% else %}{{ event.title }}{% endif %}<span>{{ event.event_date }}{% if event.event_time %} · {{ event.event_time|time:"H:i" }}{% endif %}</span></li>
+                    {% empty %}<li class="sls-360-empty">Подій немає.</li>{% endfor %}
+                </ul>
+            </section>
+
+            <section class="sls-360-panel compact">
+                <h2>👪 Родина</h2>
+                <ul class="sls-360-list">
+                    {% for person in family_members %}
+                    <li>{{ person.last_name }} {{ person.first_name }} {{ person.middle_name }}<span>{{ person.get_relation_display }}{% if person.birth_date %} · {{ person.birth_date }}{% endif %}</span></li>
+                    {% empty %}<li class="sls-360-empty">Дані про членів сім'ї не додані.</li>{% endfor %}
+                </ul>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

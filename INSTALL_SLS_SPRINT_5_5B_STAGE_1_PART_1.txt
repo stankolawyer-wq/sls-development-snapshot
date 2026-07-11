@@ -1,0 +1,13 @@
+SPRINT 5.5B — STAGE 1 / PART 1
+
+1. Скопіюйте папку `sls_document_engine` з пакета у корінь проєкту із заміною файла.
+2. Буде замінено лише:
+   sls_document_engine/templates/sls_document_engine/scenario_wizard_prototype.html
+3. Перезапустіть сервер:
+   python manage.py check
+   python manage.py runserver
+4. Відкрийте:
+   /document-engine/scenario-wizard-prototype/
+5. Зробіть Ctrl+F5, щоб браузер не показував кешовану версію.
+
+Міграції не потрібні.

@@ -1,0 +1,32 @@
+{% extends "sls_document_studio/base.html" %}
+{% block title %}DOCX{% endblock %}
+{% block content %}
+<div class="card no-print">
+    <h2>{% if is_preview %}Preview DOCX створено{% else %}Документ збережено{% endif %}</h2>
+    {% if source_label %}<p><span class="badge">Джерело</span> {{ source_label }}</p>{% endif %}
+    {% if output_path %}
+        <div class="docx-preview-box">
+            <b>DOCX:</b><br><code>{{ output_path }}</code>
+            <p class="small">SLS Document Viewer використовує цей самий DOCX для попереднього перегляду, друку і завантаження.</p>
+        </div>
+        <p>
+            {% if can_download_docx %}<a class="btn green" href="{{ download_url }}">Завантажити DOCX</a>{% endif %}
+            {% if can_view %}<a class="btn" href="{{ viewer_url }}">Відкрити preview</a>{% endif %}
+            {% if can_print %}<a class="btn gold" href="{{ print_url }}" target="_blank">Друк</a>{% endif %}
+            {% if back_url %}<a class="btn white" href="{{ back_url }}">Повернутися до джерела</a>{% endif %}
+            <a class="btn white" href="/document-platform/">Новий документ</a>
+        </p>
+    {% endif %}
+</div>
+{% if output_path %}
+    <div class="card">
+        <h3>Попередній перегляд</h3>
+        {% if has_pdf %}
+            <p class="engine-note">Preview сформовано з того самого DOCX через PDF-конвертацію. Друк використовує цей самий PDF.</p>
+            <iframe class="pdf-frame" src="{{ pdf_url }}#toolbar=1&navpanes=0"></iframe>
+        {% else %}
+            <p class="docx-preview-box"><b>PDF preview недоступний на цьому комп’ютері.</b><br>Встановіть LibreOffice або задайте <code>SLS_LIBREOFFICE_PATH</code>. SLS вже зберіг DOCX, його можна завантажити і відкрити у Word. Для fallback-перегляду натисніть “Відкрити preview”.</p>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

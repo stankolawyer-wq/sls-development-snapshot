@@ -1,0 +1,355 @@
+{
+  "code": "advocate_request",
+  "document": {
+    "id": "advocate_request",
+    "title": "Адвокатський запит",
+    "category": "Адвокатська діяльність",
+    "description": "Еталонний декларативний сценарій: джерело SLS + Smart Form + DOCX + PDF Viewer.",
+    "version": "2.0",
+    "template": "advocate_request/template.docx",
+    "output_title": "Адвокатський запит {outgoing_number} - {client_full_name}",
+    "language": "uk",
+    "jurisdiction": "UA",
+    "status": "active",
+    "author": "Адвокатське бюро Юрія Станька",
+    "tags": [
+      "адвокатська діяльність",
+      "запит"
+    ]
+  },
+  "sources": {
+    "allowed": [
+      "case",
+      "contract",
+      "client",
+      "service"
+    ],
+    "required": false,
+    "priority": [
+      "case",
+      "contract",
+      "client",
+      "service",
+      "manual"
+    ],
+    "allow_manual": true
+  },
+  "groups": [
+    {
+      "key": "request_meta",
+      "title": "1. Реквізити запиту",
+      "fields": [
+        {
+          "key": "document_date",
+          "label": "Дата запиту",
+          "type": "date",
+          "required": true,
+          "autofill": [
+            "system.today"
+          ],
+          "readonly_when_autofilled": false
+        },
+        {
+          "key": "outgoing_number",
+          "label": "Вихідний номер",
+          "type": "text",
+          "required": true,
+          "autofill": [
+            "request.outgoing_number"
+          ],
+          "readonly_when_autofilled": false
+        },
+        {
+          "key": "order_number",
+          "label": "№ ордеру",
+          "type": "text",
+          "required": false
+        },
+        {
+          "key": "order_date",
+          "label": "Дата ордеру",
+          "type": "text",
+          "required": false,
+          "autofill": [
+            "system.today_ua"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "recipient",
+      "title": "2. Адресат",
+      "fields": [
+        {
+          "key": "recipient_name",
+          "label": "Кому адресується запит",
+          "type": "textarea",
+          "rows": 3,
+          "required": true
+        },
+        {
+          "key": "recipient_address",
+          "label": "Адреса адресата",
+          "type": "address",
+          "rows": 3,
+          "required": false
+        },
+        {
+          "key": "recipient_email",
+          "label": "Email адресата",
+          "type": "email",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "client_contract",
+      "title": "3. Клієнт і договір",
+      "fields": [
+        {
+          "key": "client_full_name",
+          "label": "Клієнт",
+          "type": "person",
+          "required": true,
+          "autofill": [
+            "client.full_name"
+          ],
+          "readonly_when_autofilled": false
+        },
+        {
+          "key": "contract_number",
+          "label": "№ договору",
+          "type": "contract",
+          "required": false,
+          "autofill": [
+            "contract.number"
+          ]
+        },
+        {
+          "key": "contract_date",
+          "label": "Дата договору",
+          "type": "text",
+          "required": false,
+          "autofill": [
+            "contract.date"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "content",
+      "title": "4. Зміст адвокатського запиту",
+      "fields": [
+        {
+          "key": "request_facts",
+          "label": "Фактичні обставини",
+          "type": "richtext",
+          "rows": 7,
+          "required": true,
+          "autofill": [
+            "request_facts",
+            "service.description"
+          ],
+          "validation": {
+            "min_length": 10
+          }
+        },
+        {
+          "key": "request_demands",
+          "label": "Що необхідно надати",
+          "type": "richtext",
+          "rows": 8,
+          "required": true,
+          "validation": {
+            "min_length": 5
+          }
+        },
+        {
+          "key": "delivery_post",
+          "label": "Поштова адреса для відповіді",
+          "type": "address",
+          "rows": 3,
+          "required": false,
+          "autofill": [
+            "bureau.delivery_post"
+          ]
+        },
+        {
+          "key": "delivery_email",
+          "label": "Email для відповіді",
+          "type": "text",
+          "required": false,
+          "autofill": [
+            "bureau.delivery_email"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "attachments",
+      "title": "5. Додатки",
+      "fields": [
+        {
+          "key": "include_order",
+          "label": "Додати ордер",
+          "type": "boolean",
+          "initial": true
+        },
+        {
+          "key": "include_certificate",
+          "label": "Додати копію свідоцтва адвоката",
+          "type": "boolean",
+          "initial": true
+        },
+        {
+          "key": "include_contract_copy",
+          "label": "Додати копію договору",
+          "type": "boolean",
+          "initial": false
+        },
+        {
+          "key": "additional_attachments",
+          "label": "Інші додатки",
+          "type": "attachments",
+          "rows": 4,
+          "required": false
+        }
+      ]
+    }
+  ],
+  "render": {
+    "computed": [
+      {
+        "key": "request.header_line",
+        "template": "{document_date_ua} Вих. № {outgoing_number}"
+      },
+      {
+        "key": "recipient.address_line",
+        "template": "Адреса : {recipient_address}",
+        "when": "recipient_address truthy"
+      },
+      {
+        "key": "recipient.email_line",
+        "template": "Адреса електронної пошти : {recipient_email}",
+        "when": "recipient_email truthy"
+      },
+      {
+        "key": "request.intro",
+        "template": "На виконання укладеного з {client_full_name} договору № {contract_number} від {contract_date} року про надання правової допомоги, мною, адвокатом Станько Юрієм Петровичем здійснюються заходи з представництва та захисту прав, свобод та законних інтересів Клієнта."
+      },
+      {
+        "key": "request.delivery_post",
+        "template": "Інформацію та копії документів прошу надіслати рекомендованою кореспонденцією за адресою: {delivery_post}"
+      },
+      {
+        "key": "request.delivery_email",
+        "template": "Також, запитувану інформацію прошу надіслати за адресами електронної пошти: {delivery_email}"
+      }
+    ],
+    "scalars": {
+      "{{request.header_line}}": "request.header_line",
+      "{{recipient.name}}": "recipient_name",
+      "{{recipient.address}}": "recipient.address_line",
+      "{{recipient.email_line}}": "recipient.email_line",
+      "{{request.intro}}": "request.intro",
+      "{{request.delivery_post}}": "request.delivery_post",
+      "{{request.delivery_email}}": "request.delivery_email"
+    },
+    "blocks": [
+      {
+        "marker": "{{request.facts}}",
+        "source": "request_facts",
+        "transform": "lines"
+      },
+      {
+        "marker": "{{request.demands}}",
+        "source": "request_demands",
+        "transform": "numbered_list"
+      },
+      {
+        "marker": "{{attachments.list}}",
+        "transform": "conditional_items",
+        "items": [
+          {
+            "when": "include_order == true",
+            "template": "Оригінал ордеру на надання правової допомоги серії ВС № {order_number}, що виданий {order_date} Адвокатським бюро Юрія Станька;"
+          },
+          {
+            "when": "include_contract_copy == true",
+            "template": "Копія договору № {contract_number} від {contract_date} року про надання правової допомоги;"
+          },
+          {
+            "when": "include_certificate == true",
+            "text": "Належним чином посвідчена копія свідоцтва про право на заняття адвокатською діяльністю № 000752 виданого 05.10.2017 року Радою адвокатів Львівської області."
+          },
+          {
+            "source": "additional_attachments",
+            "transform": "lines"
+          }
+        ],
+        "numbered": true
+      }
+    ]
+  },
+  "validation": {
+    "rules": []
+  },
+  "ui": {
+    "submit_label": "Згенерувати фінальний DOCX",
+    "menu_title": "Адвокатський запит",
+    "show_metadata": false,
+    "show_source_summary": true
+  },
+  "schema": "1.0",
+  "output": {
+    "formats": [
+      "docx",
+      "pdf"
+    ],
+    "primary": "docx",
+    "auto_pdf": true,
+    "viewer": true,
+    "print": true,
+    "download_docx": true,
+    "download_pdf": true,
+    "open_after_generate": true
+  },
+  "storage": {
+    "strategy": "source_generated_documents",
+    "folder_name": "13_Згенеровані документи",
+    "service_subfolder": "Складений документ/13_Згенеровані документи",
+    "client_subfolder": "Документи клієнта/13_Згенеровані документи",
+    "fallback_folder": "generated_documents",
+    "preview_subfolder": "_preview",
+    "overwrite": true
+  },
+  "workflow": {
+    "actions": [
+      "preview",
+      "save_docx"
+    ],
+    "default_action": "save_docx",
+    "require_validation": true,
+    "confirm_before_save": false,
+    "archive_after_save": false
+  },
+  "permissions": {
+    "roles": [],
+    "actions": {},
+    "deny_by_default": false
+  },
+  "history": {
+    "enabled": false,
+    "save_versions": false,
+    "audit": true,
+    "retain": 0
+  },
+  "ai": {
+    "enabled": false,
+    "summary": false,
+    "suggestions": false,
+    "required_documents_check": false,
+    "legal_review": false,
+    "risk_check": false
+  }
+}

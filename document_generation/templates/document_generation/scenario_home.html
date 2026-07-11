@@ -1,0 +1,50 @@
+{% extends "document_generation/scenario_base.html" %}
+{% block title %}SLS Document Builder{% endblock %}
+{% block content %}
+<div class="slsdb-card">
+  <h2>1. Виберіть джерело даних SLS</h2>
+  <p>Знайдіть договір, досьє клієнта, разову послугу або судову справу. Після вибору SLS автоматично підтягне відомі дані у сценарій документа.</p>
+  <form method="get" class="slsdb-source-row">
+    <div class="slsdb-field">{{ source_form.object_type.label_tag }}{{ source_form.object_type }}</div>
+    <div class="slsdb-field">{{ source_form.q.label_tag }}{{ source_form.q }}</div>
+    <button class="slsdb-btn" type="submit">Шукати</button>
+  </form>
+  {% if selected_source %}
+    <p style="margin-top:16px"><span class="slsdb-badge">Вибрано: {{ selected_source_type_label }}</span></p>
+    <p><strong>{{ selected_source_label }}</strong></p>
+  {% endif %}
+</div>
+
+{% if search_results %}
+<div class="slsdb-card">
+  <h2>Результати пошуку</h2>
+  {% for item in search_results %}
+    <div class="slsdb-result">
+      <div><span class="slsdb-badge">{{ item.type_label }}</span><strong>{{ item.label }}</strong></div>
+      <a class="slsdb-btn white" href="/document-builder/?object_type={{ item.object_type }}&object_id={{ item.object_id }}{% if current_q %}&q={{ current_q|urlencode }}{% endif %}">Вибрати</a>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="slsdb-card">
+  <h2>2. Оберіть сценарій документа</h2>
+  <p>Новий документ у SLS додається як сценарій: перелік полів, логіка автозаповнення, HTML-перегляд і DOCX-збереження.</p>
+</div>
+<div class="slsdb-grid">
+{% for scenario in scenarios %}
+  <div class="slsdb-card">
+    <h3>{{ scenario }}</h3>
+    <p>{{ scenario.description|default:"Сценарій документа SLS" }}</p>
+    <p><strong>Базове джерело:</strong> {{ scenario.get_source_type_display }}</p>
+    {% if selected_source %}
+      <a class="slsdb-btn" href="{% url 'sls_db_start_scenario' scenario.pk %}?{{ source_query }}">Запустити з вибраним джерелом</a>
+    {% else %}
+      <a class="slsdb-btn secondary" href="{% url 'sls_db_start_scenario' scenario.pk %}">Запустити без джерела</a>
+    {% endif %}
+  </div>
+{% empty %}
+  <div class="slsdb-card">Активних сценаріїв ще немає. Додайте сценарій у адмінці.</div>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "sls_document_studio/base.html" %}
+{% load static %}
+{% block title %}Створити документ — SLS{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'sls_document_engine/document_workspace.css' %}?v=1.0">
+<div class="dw-shell" id="dw-app"
+ data-scenario-url-template="{% url 'sls_document_engine:workspace_scenario' '__CODE__' %}"
+ data-search-url="{% url 'sls_document_engine:workspace_source_search' %}"
+ data-autofill-url="{% url 'sls_document_engine:workspace_autofill' %}"
+ data-preview-url="{% url 'sls_document_engine:workspace_preview' %}"
+ data-generate-url="{% url 'sls_document_engine:workspace_generate' %}"
+ data-initial-scenario="{{ initial_scenario|escape }}"
+ data-initial-object-type="{{ initial_object_type|escape }}"
+ data-initial-object-id="{{ initial_object_id|escape }}">
+  <header class="dw-header">
+    <div>
+      <div class="dw-kicker">SLS DOCUMENT WORKSPACE</div>
+      <h1>Створити документ</h1>
+      <p>Оберіть документ і джерело. SLS сам знайде сценарій та DOCX-шаблон, заповнить відомі дані й покаже лише те, що потрібно доповнити.</p>
+    </div>
+    {% if is_designer %}
+    <a class="dw-admin-link" href="{% url 'sls_document_engine:designer_home' %}">Керування шаблонами</a>
+    {% endif %}
+  </header>
+
+  <div class="dw-steps">
+    <div class="active" data-step-indicator="1"><b>1</b><span>Документ</span></div>
+    <div data-step-indicator="2"><b>2</b><span>Джерело SLS</span></div>
+    <div data-step-indicator="3"><b>3</b><span>Заповнення</span></div>
+    <div data-step-indicator="4"><b>4</b><span>Preview і збереження</span></div>
+  </div>
+
+  <div class="dw-status" id="dw-status">Оберіть тип документа.</div>
+
+  <section class="dw-panel active" data-panel="1">
+    <h2>Який документ потрібно створити?</h2>
+    <div class="dw-scenario-grid">
+      {% for item in scenarios %}
+      <button type="button" class="dw-scenario-card" data-scenario="{{ item.code }}">
+        <strong>{{ item.title }}</strong>
+        <span>{{ item.category }}</span>
+        <small>{{ item.description|default:"Готовий сценарій SLS" }}</small>
+      </button>
+      {% empty %}
+      <div class="dw-empty">Активні сценарії відсутні. Адміністратор має додати перший шаблон.</div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="dw-panel" data-panel="2">
+    <div class="dw-panel-head">
+      <div><h2>До чого належить документ?</h2><p id="dw-template-info"></p></div>
+      <button type="button" class="dw-back" data-back="1">← Назад</button>
+    </div>
+    <div class="dw-source-types" id="dw-source-types"></div>
+    <div class="dw-search-row">
+      <input id="dw-source-query" type="search" placeholder="ПІБ, номер справи, номер договору...">
+      <button type="button" id="dw-search">Знайти</button>
+    </div>
+    <div class="dw-results" id="dw-results"></div>
+  </section>
+
+  <section class="dw-panel" data-panel="3">
+    <div class="dw-panel-head">
+      <div><h2 id="dw-form-title">Заповніть відсутні дані</h2><p id="dw-source-caption"></p></div>
+      <button type="button" class="dw-back" data-back="2">← Назад</button>
+    </div>
+    <form id="dw-form"></form>
+    <div class="dw-actions"><button type="button" id="dw-to-preview">Перейти до Preview →</button></div>
+  </section>
+
+  <section class="dw-panel" data-panel="4">
+    <div class="dw-panel-head">
+      <div><h2>Перевірка і створення</h2><p>DOCX береться автоматично з канонічної папки сценарію.</p></div>
+      <button type="button" class="dw-back" data-back="3">← Назад</button>
+    </div>
+    <div class="dw-summary" id="dw-summary"></div>
+    <div class="dw-final-actions">
+      <button type="button" class="secondary" id="dw-preview">Відкрити Preview</button>
+      <button type="button" id="dw-generate">Зберегти фінальний DOCX</button>
+    </div>
+    <div class="dw-result" id="dw-result"></div>
+  </section>
+</div>
+<script src="{% static 'sls_document_engine/document_workspace.js' %}?v=1.0"></script>
+{% endblock %}

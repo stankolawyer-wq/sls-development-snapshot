@@ -1,0 +1,4 @@
+{% extends "sls_document_studio/base.html" %}{% block title %}Preview{% endblock %}{% block content %}
+<div class="card no-print"><h2>Попередній перегляд</h2>{% if source_label %}<p><span class="badge">Джерело</span> {{ source_label }}</p>{% endif %}{% if output_path %}<p><b>DOCX збережено:</b> <code>{{ output_path }}</code></p><a class="btn green" href="{% url 'sls_document_studio_download' %}?path={{ output_path|urlencode }}">Завантажити DOCX</a>{% endif %}<button class="btn gold" onclick="window.print()">Друк preview</button><a class="btn white" href="/document-studio/">Новий документ</a></div>
+<div class="preview">{{ preview_html|safe }}</div>
+{% endblock %}

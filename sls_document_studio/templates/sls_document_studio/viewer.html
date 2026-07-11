@@ -1,0 +1,24 @@
+{% extends "sls_document_studio/base.html" %}
+{% block title %}SLS Document Viewer{% endblock %}
+{% block content %}
+<div class="card no-print">
+    <h2>SLS Document Viewer</h2>
+    <p class="engine-note"><b>Файл:</b> <code>{{ document_path }}</code></p>
+    <p>
+        <a class="btn green" href="{{ download_url }}">Завантажити DOCX</a>
+        {% if pdf_url %}<a class="btn gold" href="{{ print_url }}" target="_blank">Друк</a>{% else %}<button class="btn gold" onclick="window.print()">Друк fallback</button>{% endif %}
+        {% if back_url %}<a class="btn white" href="{{ back_url }}">Повернутися до джерела</a>{% endif %}
+        <a class="btn white" href="/document-platform/">Document Platform</a>
+    </p>
+    {% if not has_pdf %}<p class="docx-preview-box"><b>PDF preview недоступний.</b><br>Для точного попереднього перегляду встановіть LibreOffice або задайте шлях у <code>SLS_LIBREOFFICE_PATH</code>. Нижче показано спрощений HTML-перегляд; фінальний документ залишається у DOCX.</p>{% endif %}
+</div>
+{% if has_pdf %}
+<div class="doc-page-wrap">
+    <iframe class="pdf-frame" src="{{ pdf_url }}#toolbar=1&navpanes=0"></iframe>
+</div>
+{% else %}
+<div class="doc-page-wrap">
+    <article class="doc-html-preview">{{ fallback_html|safe }}</article>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,1520 @@
+{
+  "schema": "1.0",
+  "document": {
+    "id": "civil.statement_absence_hearing",
+    "version": "1.0",
+    "title": "Заява про розгляд справи у відсутність особи, яка бере участь у справі",
+    "subtitle": "",
+    "category": "civil",
+    "description": "",
+    "template": "statement_absence_hearing.docx",
+    "output_title": "Заява про розгляд справи у відсутність особи, яка бере участь у справі",
+    "language": "uk",
+    "jurisdiction": "ukraine",
+    "status": "active",
+    "author": "Адвокатське бюро Юрія Станька",
+    "tags": [],
+    "active": true
+  },
+  "sources": {
+    "allowed": [
+      "case"
+    ],
+    "required": true,
+    "priority": [
+      "case",
+      "manual"
+    ],
+    "allow_manual": true
+  },
+  "output": {
+    "formats": [
+      "docx",
+      "pdf"
+    ],
+    "primary": "docx",
+    "auto_pdf": true,
+    "viewer": true,
+    "print": true,
+    "download_docx": true,
+    "download_pdf": true,
+    "open_after_generate": true,
+    "filename": "Заява про розгляд справи у відсутність особи"
+  },
+  "storage": {
+    "strategy": "source_generated_documents",
+    "folder_name": "13_Згенеровані документи",
+    "service_subfolder": "Складений документ/13_Згенеровані документи",
+    "client_subfolder": "Документи клієнта/13_Згенеровані документи",
+    "fallback_folder": "generated_documents",
+    "preview_subfolder": "_preview",
+    "overwrite": false,
+    "destination": "source_generated_documents",
+    "subfolder": "13_Згенеровані документи",
+    "versioning": true
+  },
+  "workflow": {
+    "actions": [
+      "preview",
+      "save_docx"
+    ],
+    "default_action": "save_docx",
+    "require_validation": true,
+    "confirm_before_save": false,
+    "archive_after_save": false,
+    "preview": true,
+    "generate": true,
+    "open_viewer": true,
+    "save_to_source": true,
+    "create_version": true
+  },
+  "history": {
+    "enabled": true,
+    "save_versions": false,
+    "audit": true,
+    "retain": 0,
+    "keep_versions": true
+  },
+  "ui": {
+    "menu_title": "Заява про розгляд справи у відсутність особи, яка бере участь у справі",
+    "submit_label": "Згенерувати фінальний DOCX",
+    "show_metadata": false,
+    "show_source_summary": true,
+    "layout": "sections",
+    "sections": [
+      {
+        "id": "case_data",
+        "title": "Дані судової справи"
+      },
+      {
+        "id": "applicant",
+        "title": "Особа, яка подає заяву"
+      },
+      {
+        "id": "representative",
+        "title": "Представник"
+      },
+      {
+        "id": "hearing",
+        "title": "Судове засідання"
+      },
+      {
+        "id": "content",
+        "title": "Зміст заяви"
+      }
+    ]
+  },
+  "fields": [
+    {
+      "key": "court.name",
+      "label": "Суд",
+      "type": "text",
+      "section": "case_data",
+      "required": true,
+      "autofill": [
+        "case.court.name",
+        "case.court_name"
+      ],
+      "name": "court.name",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{court.name}}"
+    },
+    {
+      "key": "court.address",
+      "label": "Адреса суду",
+      "type": "textarea",
+      "section": "case_data",
+      "required": true,
+      "autofill": [
+        "case.court.address",
+        "case.court_address"
+      ],
+      "name": "court.address",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{court.address}}"
+    },
+    {
+      "key": "judge.full_name",
+      "label": "Суддя",
+      "type": "text",
+      "section": "case_data",
+      "required": false,
+      "autofill": [
+        "case.judge.full_name",
+        "case.judge_name",
+        "case.judge"
+      ],
+      "name": "judge.full_name",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{judge.full_name}}"
+    },
+    {
+      "key": "case.number",
+      "label": "Номер судової справи",
+      "type": "text",
+      "section": "case_data",
+      "required": true,
+      "autofill": [
+        "case.court_case_number",
+        "case.number"
+      ],
+      "name": "case.number",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{case.number}}"
+    },
+    {
+      "key": "case.proceeding_number",
+      "label": "Номер провадження",
+      "type": "text",
+      "section": "case_data",
+      "required": false,
+      "autofill": [
+        "case.proceeding_number"
+      ],
+      "name": "case.proceeding_number",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{case.proceeding_number}}"
+    },
+    {
+      "key": "case.subject",
+      "label": "Предмет справи",
+      "type": "textarea",
+      "section": "case_data",
+      "required": true,
+      "autofill": [
+        "case.subject"
+      ],
+      "name": "case.subject",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{case.subject}}"
+    },
+    {
+      "key": "case.full_caption",
+      "label": "Повний опис сторін і предмета справи",
+      "type": "richtext",
+      "section": "case_data",
+      "required": true,
+      "autofill": [
+        "case.full_caption",
+        "case.caption",
+        "case.description"
+      ],
+      "placeholder": "за позовом ... до ..., третя особа: ..., про ...",
+      "name": "case.full_caption",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{case.full_caption}}"
+    },
+    {
+      "key": "applicant.role_label",
+      "label": "Процесуальний статус заявника",
+      "type": "text",
+      "section": "applicant",
+      "required": true,
+      "default": "Позивач",
+      "autofill": [
+        "case.client_role_label",
+        "case.client_role"
+      ],
+      "name": "applicant.role_label",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{applicant.role_label}}"
+    },
+    {
+      "key": "applicant.full_name",
+      "label": "ПІБ заявника",
+      "type": "text",
+      "section": "applicant",
+      "required": true,
+      "autofill": [
+        "case.client.full_name",
+        "contract.client.full_name",
+        "client.full_name"
+      ],
+      "name": "applicant.full_name",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{applicant.full_name}}"
+    },
+    {
+      "key": "applicant.birth_date_text",
+      "label": "Дата народження заявника",
+      "type": "text",
+      "section": "applicant",
+      "required": false,
+      "autofill": [
+        "case.client.birth_date_text",
+        "client.birth_date_text"
+      ],
+      "name": "applicant.birth_date_text",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{applicant.birth_date_text}}"
+    },
+    {
+      "key": "applicant.address",
+      "label": "Зареєстроване місце проживання",
+      "type": "textarea",
+      "section": "applicant",
+      "required": true,
+      "autofill": [
+        "case.client.registered_address",
+        "case.client.address",
+        "client.registered_address",
+        "client.address"
+      ],
+      "name": "applicant.address",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{applicant.address}}"
+    },
+    {
+      "key": "applicant.tax_number",
+      "label": "РНОКПП",
+      "type": "text",
+      "section": "applicant",
+      "required": false,
+      "autofill": [
+        "case.client.tax_number",
+        "client.tax_number"
+      ],
+      "name": "applicant.tax_number",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{applicant.tax_number}}"
+    },
+    {
+      "key": "applicant.phone",
+      "label": "Телефон",
+      "type": "phone",
+      "section": "applicant",
+      "required": false,
+      "autofill": [
+        "case.client.phone",
+        "client.phone"
+      ],
+      "name": "applicant.phone",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{applicant.phone}}"
+    },
+    {
+      "key": "applicant.email",
+      "label": "Електронна пошта",
+      "type": "email",
+      "section": "applicant",
+      "required": false,
+      "default": "відсутня",
+      "autofill": [
+        "case.client.email",
+        "client.email"
+      ],
+      "name": "applicant.email",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{applicant.email}}"
+    },
+    {
+      "key": "applicant.e_court_status",
+      "label": "Електронний кабінет",
+      "type": "textarea",
+      "section": "applicant",
+      "required": false,
+      "default": "не має зареєстрованого Електронного кабінету в підсистемі Електронний суд ЄСІТС",
+      "autofill": [
+        "case.client.e_court_status",
+        "client.e_court_status"
+      ],
+      "name": "applicant.e_court_status",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{applicant.e_court_status}}"
+    },
+    {
+      "key": "representative.role_label",
+      "label": "Статус представника",
+      "type": "text",
+      "section": "representative",
+      "required": true,
+      "default": "Представник позивача",
+      "name": "representative.role_label",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{representative.role_label}}"
+    },
+    {
+      "key": "representative.full_name",
+      "label": "ПІБ адвоката",
+      "type": "text",
+      "section": "representative",
+      "required": true,
+      "default": "Станько Юрій Петрович",
+      "name": "representative.full_name",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{representative.full_name}}"
+    },
+    {
+      "key": "representative.address",
+      "label": "Адреса адвоката",
+      "type": "textarea",
+      "section": "representative",
+      "required": true,
+      "default": "80300, Львівська область, місто Жовква, площа Вічева, будинок 15, квартира 2",
+      "name": "representative.address",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{representative.address}}"
+    },
+    {
+      "key": "representative.order_series",
+      "label": "Серія ордера",
+      "type": "text",
+      "section": "representative",
+      "required": true,
+      "default": "ВС",
+      "autofill": [
+        "case.order.series",
+        "contract.order.series"
+      ],
+      "name": "representative.order_series",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{representative.order_series}}"
+    },
+    {
+      "key": "representative.order_number",
+      "label": "Номер ордера",
+      "type": "text",
+      "section": "representative",
+      "required": true,
+      "autofill": [
+        "case.order.number",
+        "contract.order.number",
+        "order.number"
+      ],
+      "name": "representative.order_number",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{representative.order_number}}"
+    },
+    {
+      "key": "representative.order_date_text",
+      "label": "Дата видачі ордера",
+      "type": "text",
+      "section": "representative",
+      "required": true,
+      "autofill": [
+        "case.order.date_text",
+        "contract.order.date_text",
+        "order.date_text"
+      ],
+      "name": "representative.order_date_text",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{representative.order_date_text}}"
+    },
+    {
+      "key": "representative.tax_number",
+      "label": "РНОКПП адвоката",
+      "type": "text",
+      "section": "representative",
+      "required": true,
+      "default": "3154307710",
+      "name": "representative.tax_number",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{representative.tax_number}}"
+    },
+    {
+      "key": "representative.phone",
+      "label": "Телефон адвоката",
+      "type": "phone",
+      "section": "representative",
+      "required": true,
+      "default": "+38 093 64 65 607",
+      "name": "representative.phone",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{representative.phone}}"
+    },
+    {
+      "key": "representative.email_primary",
+      "label": "Основна електронна пошта",
+      "type": "email",
+      "section": "representative",
+      "required": true,
+      "default": "yurastanko@ukr.net",
+      "name": "representative.email_primary",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{representative.email_primary}}"
+    },
+    {
+      "key": "representative.email_secondary",
+      "label": "Додаткова електронна пошта",
+      "type": "email",
+      "section": "representative",
+      "required": false,
+      "default": "stankolawyer@gmail.com",
+      "name": "representative.email_secondary",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{representative.email_secondary}}"
+    },
+    {
+      "key": "representative.e_court_status",
+      "label": "Електронний кабінет адвоката",
+      "type": "textarea",
+      "section": "representative",
+      "required": true,
+      "default": "зареєстровано Електронний кабінет в підсистемі Електронний суд ЄСІТС",
+      "name": "representative.e_court_status",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{representative.e_court_status}}"
+    },
+    {
+      "key": "hearing.date_text",
+      "label": "Дата судового засідання",
+      "type": "text",
+      "section": "hearing",
+      "required": true,
+      "autofill": [
+        "case.next_hearing.date_text",
+        "case.hearing.date_text",
+        "hearing.date_text"
+      ],
+      "name": "hearing.date_text",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{hearing.date_text}}"
+    },
+    {
+      "key": "hearing.time_text",
+      "label": "Час судового засідання",
+      "type": "text",
+      "section": "hearing",
+      "required": true,
+      "autofill": [
+        "case.next_hearing.time_text",
+        "case.hearing.time_text",
+        "hearing.time_text"
+      ],
+      "name": "hearing.time_text",
+      "editable": true,
+      "validation": {},
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{hearing.time_text}}"
+    },
+    {
+      "key": "participant.reference_plural",
+      "label": "Заявник і представник — називний відмінок",
+      "type": "text",
+      "section": "content",
+      "required": true,
+      "default": "позивач та його представник",
+      "name": "participant.reference_plural",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{participant.reference_plural}}"
+    },
+    {
+      "key": "participant.reference_dative",
+      "label": "Заявник і представник — давальний відмінок",
+      "type": "text",
+      "section": "content",
+      "required": true,
+      "default": "позивачу та його представнику",
+      "name": "participant.reference_dative",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{participant.reference_dative}}"
+    },
+    {
+      "key": "participant.reference_instrumental",
+      "label": "Заявник і представник — орудний відмінок",
+      "type": "text",
+      "section": "content",
+      "required": true,
+      "default": "позивачем та його представником",
+      "name": "participant.reference_instrumental",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{participant.reference_instrumental}}"
+    },
+    {
+      "key": "case.claim_support_text",
+      "label": "Позиція щодо заявлених вимог",
+      "type": "richtext",
+      "section": "content",
+      "required": true,
+      "default": "позов підтримують та просять суд його задоволити.",
+      "name": "case.claim_support_text",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{case.claim_support_text}}"
+    },
+    {
+      "key": "request.support_claim_text",
+      "label": "Перша вимога до суду",
+      "type": "richtext",
+      "section": "content",
+      "required": true,
+      "placeholder": "Позов ... задоволити.",
+      "name": "request.support_claim_text",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{request.support_claim_text}}"
+    },
+    {
+      "key": "request.consider_absence_text",
+      "label": "Вимога про розгляд справи за відсутності",
+      "type": "richtext",
+      "section": "content",
+      "required": true,
+      "placeholder": "Розглянути за відсутності заявника та його представника цивільну справу № ...",
+      "name": "request.consider_absence_text",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{request.consider_absence_text}}"
+    },
+    {
+      "key": "document.date_text",
+      "label": "Дата заяви",
+      "type": "text",
+      "section": "content",
+      "required": true,
+      "default": "today",
+      "name": "document.date_text",
+      "editable": true,
+      "validation": {},
+      "autofill": [],
+      "visible_if": "",
+      "readonly_when_autofilled": false,
+      "marker": "{{document.date_text}}"
+    }
+  ],
+  "code": "civil.statement_absence_hearing",
+  "groups": [
+    {
+      "key": "main",
+      "title": "Дані документа",
+      "description": "",
+      "visible_if": "",
+      "fields": [
+        {
+          "key": "court.name",
+          "name": "court.name",
+          "label": "Суд",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{court.name}}",
+          "autofill": [
+            "case.court.name",
+            "case.court_name"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "court.address",
+          "name": "court.address",
+          "label": "Адреса суду",
+          "type": "textarea",
+          "required": true,
+          "editable": true,
+          "marker": "{{court.address}}",
+          "autofill": [
+            "case.court.address",
+            "case.court_address"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "judge.full_name",
+          "name": "judge.full_name",
+          "label": "Суддя",
+          "type": "text",
+          "required": false,
+          "editable": true,
+          "marker": "{{judge.full_name}}",
+          "autofill": [
+            "case.judge.full_name",
+            "case.judge_name",
+            "case.judge"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "case.number",
+          "name": "case.number",
+          "label": "Номер судової справи",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{case.number}}",
+          "autofill": [
+            "case.court_case_number",
+            "case.number"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "case.proceeding_number",
+          "name": "case.proceeding_number",
+          "label": "Номер провадження",
+          "type": "text",
+          "required": false,
+          "editable": true,
+          "marker": "{{case.proceeding_number}}",
+          "autofill": [
+            "case.proceeding_number"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "case.subject",
+          "name": "case.subject",
+          "label": "Предмет справи",
+          "type": "textarea",
+          "required": true,
+          "editable": true,
+          "marker": "{{case.subject}}",
+          "autofill": [
+            "case.subject"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "case.full_caption",
+          "name": "case.full_caption",
+          "label": "Повний опис сторін і предмета справи",
+          "type": "richtext",
+          "required": true,
+          "editable": true,
+          "marker": "{{case.full_caption}}",
+          "autofill": [
+            "case.full_caption",
+            "case.caption",
+            "case.description"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "applicant.role_label",
+          "name": "applicant.role_label",
+          "label": "Процесуальний статус заявника",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{applicant.role_label}}",
+          "autofill": [
+            "case.client_role_label",
+            "case.client_role"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "applicant.full_name",
+          "name": "applicant.full_name",
+          "label": "ПІБ заявника",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{applicant.full_name}}",
+          "autofill": [
+            "case.client.full_name",
+            "contract.client.full_name",
+            "client.full_name"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "applicant.birth_date_text",
+          "name": "applicant.birth_date_text",
+          "label": "Дата народження заявника",
+          "type": "text",
+          "required": false,
+          "editable": true,
+          "marker": "{{applicant.birth_date_text}}",
+          "autofill": [
+            "case.client.birth_date_text",
+            "client.birth_date_text"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "applicant.address",
+          "name": "applicant.address",
+          "label": "Зареєстроване місце проживання",
+          "type": "textarea",
+          "required": true,
+          "editable": true,
+          "marker": "{{applicant.address}}",
+          "autofill": [
+            "case.client.registered_address",
+            "case.client.address",
+            "client.registered_address",
+            "client.address"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "applicant.tax_number",
+          "name": "applicant.tax_number",
+          "label": "РНОКПП",
+          "type": "text",
+          "required": false,
+          "editable": true,
+          "marker": "{{applicant.tax_number}}",
+          "autofill": [
+            "case.client.tax_number",
+            "client.tax_number"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "applicant.phone",
+          "name": "applicant.phone",
+          "label": "Телефон",
+          "type": "phone",
+          "required": false,
+          "editable": true,
+          "marker": "{{applicant.phone}}",
+          "autofill": [
+            "case.client.phone",
+            "client.phone"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "applicant.email",
+          "name": "applicant.email",
+          "label": "Електронна пошта",
+          "type": "email",
+          "required": false,
+          "editable": true,
+          "marker": "{{applicant.email}}",
+          "autofill": [
+            "case.client.email",
+            "client.email"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "applicant.e_court_status",
+          "name": "applicant.e_court_status",
+          "label": "Електронний кабінет",
+          "type": "textarea",
+          "required": false,
+          "editable": true,
+          "marker": "{{applicant.e_court_status}}",
+          "autofill": [
+            "case.client.e_court_status",
+            "client.e_court_status"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "representative.role_label",
+          "name": "representative.role_label",
+          "label": "Статус представника",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{representative.role_label}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "representative.full_name",
+          "name": "representative.full_name",
+          "label": "ПІБ адвоката",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{representative.full_name}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "representative.address",
+          "name": "representative.address",
+          "label": "Адреса адвоката",
+          "type": "textarea",
+          "required": true,
+          "editable": true,
+          "marker": "{{representative.address}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "representative.order_series",
+          "name": "representative.order_series",
+          "label": "Серія ордера",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{representative.order_series}}",
+          "autofill": [
+            "case.order.series",
+            "contract.order.series"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "representative.order_number",
+          "name": "representative.order_number",
+          "label": "Номер ордера",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{representative.order_number}}",
+          "autofill": [
+            "case.order.number",
+            "contract.order.number",
+            "order.number"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "representative.order_date_text",
+          "name": "representative.order_date_text",
+          "label": "Дата видачі ордера",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{representative.order_date_text}}",
+          "autofill": [
+            "case.order.date_text",
+            "contract.order.date_text",
+            "order.date_text"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "representative.tax_number",
+          "name": "representative.tax_number",
+          "label": "РНОКПП адвоката",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{representative.tax_number}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "representative.phone",
+          "name": "representative.phone",
+          "label": "Телефон адвоката",
+          "type": "phone",
+          "required": true,
+          "editable": true,
+          "marker": "{{representative.phone}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "representative.email_primary",
+          "name": "representative.email_primary",
+          "label": "Основна електронна пошта",
+          "type": "email",
+          "required": true,
+          "editable": true,
+          "marker": "{{representative.email_primary}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "representative.email_secondary",
+          "name": "representative.email_secondary",
+          "label": "Додаткова електронна пошта",
+          "type": "email",
+          "required": false,
+          "editable": true,
+          "marker": "{{representative.email_secondary}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "representative.e_court_status",
+          "name": "representative.e_court_status",
+          "label": "Електронний кабінет адвоката",
+          "type": "textarea",
+          "required": true,
+          "editable": true,
+          "marker": "{{representative.e_court_status}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "hearing.date_text",
+          "name": "hearing.date_text",
+          "label": "Дата судового засідання",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{hearing.date_text}}",
+          "autofill": [
+            "case.next_hearing.date_text",
+            "case.hearing.date_text",
+            "hearing.date_text"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "hearing.time_text",
+          "name": "hearing.time_text",
+          "label": "Час судового засідання",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{hearing.time_text}}",
+          "autofill": [
+            "case.next_hearing.time_text",
+            "case.hearing.time_text",
+            "hearing.time_text"
+          ],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "participant.reference_plural",
+          "name": "participant.reference_plural",
+          "label": "Заявник і представник — називний відмінок",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{participant.reference_plural}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "participant.reference_dative",
+          "name": "participant.reference_dative",
+          "label": "Заявник і представник — давальний відмінок",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{participant.reference_dative}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "participant.reference_instrumental",
+          "name": "participant.reference_instrumental",
+          "label": "Заявник і представник — орудний відмінок",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{participant.reference_instrumental}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "case.claim_support_text",
+          "name": "case.claim_support_text",
+          "label": "Позиція щодо заявлених вимог",
+          "type": "richtext",
+          "required": true,
+          "editable": true,
+          "marker": "{{case.claim_support_text}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "request.support_claim_text",
+          "name": "request.support_claim_text",
+          "label": "Перша вимога до суду",
+          "type": "richtext",
+          "required": true,
+          "editable": true,
+          "marker": "{{request.support_claim_text}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "request.consider_absence_text",
+          "name": "request.consider_absence_text",
+          "label": "Вимога про розгляд справи за відсутності",
+          "type": "richtext",
+          "required": true,
+          "editable": true,
+          "marker": "{{request.consider_absence_text}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        },
+        {
+          "key": "document.date_text",
+          "name": "document.date_text",
+          "label": "Дата заяви",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "marker": "{{document.date_text}}",
+          "autofill": [],
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "validation": {}
+        }
+      ]
+    }
+  ],
+  "render": {
+    "scalars": {
+      "{{applicant.address}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.client.registered_address",
+        "transform": "",
+        "type": "textarea",
+        "required": true
+      },
+      "{{applicant.birth_date_text}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.client.birth_date_text",
+        "transform": "",
+        "type": "text",
+        "required": false
+      },
+      "{{applicant.e_court_status}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.client.e_court_status",
+        "transform": "",
+        "type": "textarea",
+        "required": false
+      },
+      "{{applicant.email}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.client.email",
+        "transform": "",
+        "type": "email",
+        "required": false
+      },
+      "{{applicant.full_name}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.client.full_name",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{applicant.phone}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.client.phone",
+        "transform": "",
+        "type": "phone",
+        "required": false
+      },
+      "{{applicant.role_label}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.client_role_label",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{applicant.tax_number}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.client.tax_number",
+        "transform": "",
+        "type": "text",
+        "required": false
+      },
+      "{{case.claim_support_text}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.claim_support_text",
+        "transform": "",
+        "type": "richtext",
+        "required": true
+      },
+      "{{case.full_caption}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.full_caption",
+        "transform": "",
+        "type": "richtext",
+        "required": true
+      },
+      "{{case.number}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.court_case_number",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{case.proceeding_number}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.proceeding_number",
+        "transform": "",
+        "type": "text",
+        "required": false
+      },
+      "{{case.subject}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.subject",
+        "transform": "",
+        "type": "textarea",
+        "required": true
+      },
+      "{{court.address}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.court.address",
+        "transform": "",
+        "type": "textarea",
+        "required": true
+      },
+      "{{court.name}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.court.name",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{document.date_text}}": {
+        "status": "mapped",
+        "source": "system",
+        "field": "document.date_text",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{hearing.date_text}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.next_hearing.date_text",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{hearing.time_text}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.next_hearing.time_text",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{judge.full_name}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.judge.full_name",
+        "transform": "",
+        "type": "text",
+        "required": false
+      },
+      "{{participant.reference_dative}}": {
+        "status": "mapped",
+        "source": "unknown",
+        "field": "participant.reference_dative",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{participant.reference_instrumental}}": {
+        "status": "mapped",
+        "source": "unknown",
+        "field": "participant.reference_instrumental",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{participant.reference_plural}}": {
+        "status": "mapped",
+        "source": "unknown",
+        "field": "participant.reference_plural",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{representative.address}}": {
+        "status": "mapped",
+        "source": "system",
+        "field": "representative.address",
+        "transform": "",
+        "type": "textarea",
+        "required": true
+      },
+      "{{representative.e_court_status}}": {
+        "status": "mapped",
+        "source": "unknown",
+        "field": "representative.e_court_status",
+        "transform": "",
+        "type": "textarea",
+        "required": true
+      },
+      "{{representative.email_primary}}": {
+        "status": "mapped",
+        "source": "unknown",
+        "field": "representative.email_primary",
+        "transform": "",
+        "type": "email",
+        "required": true
+      },
+      "{{representative.email_secondary}}": {
+        "status": "mapped",
+        "source": "unknown",
+        "field": "representative.email_secondary",
+        "transform": "",
+        "type": "email",
+        "required": false
+      },
+      "{{representative.full_name}}": {
+        "status": "mapped",
+        "source": "unknown",
+        "field": "representative.full_name",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{representative.order_date_text}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.order.date_text",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{representative.order_number}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.order.number",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{representative.order_series}}": {
+        "status": "mapped",
+        "source": "case",
+        "field": "case.order.series",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{representative.phone}}": {
+        "status": "mapped",
+        "source": "unknown",
+        "field": "representative.phone",
+        "transform": "",
+        "type": "phone",
+        "required": true
+      },
+      "{{representative.role_label}}": {
+        "status": "mapped",
+        "source": "unknown",
+        "field": "representative.role_label",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{representative.tax_number}}": {
+        "status": "mapped",
+        "source": "unknown",
+        "field": "representative.tax_number",
+        "transform": "",
+        "type": "text",
+        "required": true
+      },
+      "{{request.consider_absence_text}}": {
+        "status": "mapped",
+        "source": "unknown",
+        "field": "request.consider_absence_text",
+        "transform": "",
+        "type": "richtext",
+        "required": true
+      },
+      "{{request.support_claim_text}}": {
+        "status": "mapped",
+        "source": "unknown",
+        "field": "request.support_claim_text",
+        "transform": "",
+        "type": "richtext",
+        "required": true
+      }
+    },
+    "computed": [],
+    "blocks": [],
+    "conditionals": []
+  },
+  "validation": {},
+  "permissions": {
+    "roles": [],
+    "actions": {},
+    "deny_by_default": false
+  },
+  "ai": {
+    "enabled": false,
+    "summary": false,
+    "suggestions": false,
+    "required_documents_check": false,
+    "legal_review": false,
+    "risk_check": false
+  }
+}

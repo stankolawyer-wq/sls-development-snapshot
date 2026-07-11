@@ -1,0 +1,14 @@
+SPRINT 5.5B — STAGE 1 — PART 2 (CSS)
+
+1. Скопіювати папку sls_document_engine з цього пакета в корінь проєкту із заміною файла.
+2. Перезапустити Django:
+   python manage.py check
+   python manage.py runserver
+3. Відкрити:
+   /document-engine/scenario-wizard-prototype/
+4. Обов'язково натиснути Ctrl+F5.
+
+Замінюється лише:
+sls_document_engine/static/sls_document_engine/scenario_wizard_prototype.css
+
+JavaScript-навігація буде завершена у Частині 3.

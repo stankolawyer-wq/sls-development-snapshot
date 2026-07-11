@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>{{ asset.title }} · SLS File Platform</title>
+<style>
+:root{--blue:#0b4fbd;--dark:#18233d;--green:#14854f;--gold:#c97919;--bg:#eef2f7;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#162033}header{background:linear-gradient(135deg,#17213b,#0b57c9);color:#fff;padding:20px 32px}.wrap{max-width:1280px;margin:22px auto;padding:0 18px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.panel{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 12px 30px rgba(15,23,42,.08)}.actions{display:flex;flex-wrap:wrap;gap:9px}.btn{display:inline-block;padding:10px 14px;border-radius:11px;text-decoration:none;font-weight:800;border:0;cursor:pointer}.green{background:var(--green);color:#fff}.blue{background:var(--blue);color:#fff}.gold{background:var(--gold);color:#111}.white{background:#fff;color:#111;border:1px solid #cbd5e1}.preview{margin-top:18px;background:#111827;border-radius:16px;min-height:72vh;overflow:hidden;display:flex;align-items:center;justify-content:center}.preview iframe{width:100%;height:78vh;border:0;background:#fff}.preview img{max-width:100%;max-height:78vh;object-fit:contain}.preview video{width:100%;max-height:78vh;background:#000}.preview audio{width:90%}.text{width:100%;min-height:70vh;background:#fff;padding:24px;white-space:pre-wrap;overflow:auto;font:14px/1.55 Consolas,monospace}.unknown{color:#fff;text-align:center;padding:40px}.meta{display:grid;grid-template-columns:120px 1fr;gap:8px;font-size:14px}.meta b{color:var(--muted)}.version{padding:10px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px}.version.current{border-color:#14854f;background:#ecfdf5}.small{font-size:12px;color:var(--muted);word-break:break-all}form{display:inline}@media(max-width:900px){.grid{grid-template-columns:1fr}.preview iframe{height:65vh}}
+</style>
+</head>
+<body>
+<header><div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">SLS Enterprise · Universal File Platform</div><h1 style="margin:6px 0 3px">{{ asset.title }}</h1><div><a style="color:white" href="/">Dashboard</a> · <a style="color:white" href="/admin/">Адмін</a></div></header>
+<div class="wrap">
+<div class="panel">
+<div class="actions">
+<a class="btn green" href="{{ download_url }}">⬇ Завантажити оригінал</a>
+{% if preview.kind == 'pdf' or preview.printable %}<a class="btn gold" target="_blank" href="{{ print_url }}">🖨 Друк</a>{% endif %}
+{% if return_url %}<a class="btn white" href="{{ return_url }}">↩ Повернутися</a>{% endif %}
+</div>
+</div>
+<div class="grid">
+<div class="panel">
+<div class="preview">
+{% if preview.kind == 'pdf' %}<iframe src="{% url 'sls_file_platform:pdf' asset.id %}?version={{ version.version_number }}#toolbar=1&navpanes=0"></iframe>
+{% elif preview.kind == 'image' %}<img src="{% url 'sls_file_platform:raw' asset.id %}?version={{ version.version_number }}" alt="{{ asset.title }}">
+{% elif preview.kind == 'video' %}<video controls preload="metadata"><source src="{% url 'sls_file_platform:raw' asset.id %}?version={{ version.version_number }}" type="{{ preview.mime }}">Ваш браузер не підтримує відео.</video>
+{% elif preview.kind == 'audio' %}<audio controls preload="metadata"><source src="{% url 'sls_file_platform:raw' asset.id %}?version={{ version.version_number }}" type="{{ preview.mime }}">Ваш браузер не підтримує аудіо.</audio>
+{% elif preview.kind == 'text' %}<div class="text">{{ preview.text }}</div>
+{% elif preview.kind == 'html' %}<div class="text">{{ preview.html|safe }}</div>
+{% else %}<div class="unknown"><h2>Попередній перегляд недоступний</h2><p>Файл можна завантажити в оригінальному форматі.</p><p>{{ asset.extension }} · {{ asset.mime_type }}</p></div>{% endif %}
+</div>
+</div>
+<aside>
+<div class="panel">
+<h3 style="margin-top:0">Відомості про файл</h3>
+<div class="meta"><b>Назва</b><span>{{ asset.original_name }}</span><b>Формат</b><span>{{ asset.extension|default:'—' }}</span><b>MIME</b><span>{{ asset.mime_type }}</span><b>Розмір</b><span>{{ asset.size|filesizeformat }}</span><b>Версія</b><span>v{{ version.version_number }}</span><b>SHA-256</b><span class="small">{{ version.sha256 }}</span></div>
+</div>
+<div class="panel" style="margin-top:18px">
+<h3 style="margin-top:0">Історія версій</h3>
+{% for item in versions %}
+<div class="version {% if item.is_current %}current{% endif %}">
+<div><b>v{{ item.version_number }}</b>{% if item.is_current %} · актуальна{% endif %}</div>
+<div class="small">{{ item.created_at|date:'d.m.Y H:i' }} · {{ item.size|filesizeformat }}</div>
+<div style="margin-top:7px"><a href="?version={{ item.version_number }}">Переглянути</a>{% if user.is_staff and not item.is_current %} · <form method="post" action="{% url 'sls_file_platform:restore' asset.id item.version_number %}">{% csrf_token %}<button style="border:0;background:none;color:#0b4fbd;padding:0;cursor:pointer" onclick="return confirm('Відновити цю версію як нову актуальну?')">Відновити</button></form>{% endif %}</div>
+</div>
+{% empty %}<p>Версій ще немає.</p>{% endfor %}
+</div>
+</aside>
+</div>
+</div>
+</body></html>

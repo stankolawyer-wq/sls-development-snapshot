@@ -1,0 +1,18 @@
+{% extends "document_generation/scenario_base.html" %}
+{% block title %}Попередній перегляд{% endblock %}
+{% block content %}
+<div class="slsdb-card no-print">
+  <h2>Попередній перегляд</h2>
+  {% if build %}<p><strong>Документ:</strong> {{ build.title }}</p>{% endif %}
+  {% if source_obj_label %}<p><span class="slsdb-badge">{{ source_type_label }}</span> {{ source_obj_label }}</p>{% endif %}
+  {% if build.output_path %}<p><strong>DOCX:</strong> <code>{{ build.output_path }}</code></p>{% endif %}
+  <div class="slsdb-actions">
+    <button class="slsdb-btn print" onclick="window.print()">Друк</button>
+    {% if build %}<a class="slsdb-btn secondary" href="{% url 'sls_db_build_print' build.pk %}" target="_blank">Відкрити друковану версію</a>{% endif %}
+    <a class="slsdb-btn white" href="/document-builder/">Новий документ</a>
+  </div>
+</div>
+<div class="slsdb-preview">
+  {{ preview_html|safe }}
+</div>
+{% endblock %}

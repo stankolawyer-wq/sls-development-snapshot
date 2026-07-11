@@ -1,0 +1,6 @@
+workspace_views.py: py_compile + AST OK
+urls.py: py_compile + AST OK
+document_workspace.js: node --check OK
+Workspace URL contracts: OK
+Preview/generate endpoint contracts: OK
+Canonical template auto-resolution: delegated to context_provider.render_docx

@@ -1,0 +1,50 @@
+{% extends "sls_document_studio/base.html" %}
+{% load static %}
+{% block title %}SLS Scenario Designer{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'sls_document_engine/scenario_designer.css' %}">{% endblock %}
+{% block content %}
+<div class="sd-app sd-list-page">
+  <header class="sd-page-head">
+    <div>
+      <span class="sd-eyebrow">SLS DOCUMENT PLATFORM</span>
+      <h1>Scenario Designer</h1>
+      <p>Створення та керування сценаріями документів без ручного написання JSON.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="sd-btn sd-btn-dark" href="{% url 'sls_document_engine:scenario_wizard_prototype' %}">Відкрити новий UI Prototype</a><a class="sd-btn sd-btn-primary" href="{% url 'sls_document_engine:designer_create' %}">＋ Новий сценарій</a></div>
+  </header>
+
+  <section class="sd-stats">
+    <div><strong>{{ items|length }}</strong><span>Усього сценаріїв</span></div>
+    <div><strong id="active-count">—</strong><span>Активних</span></div>
+    <div><strong id="template-count">—</strong><span>З DOCX-шаблоном</span></div>
+  </section>
+
+  <section class="sd-card sd-catalog">
+    <div class="sd-toolbar">
+      <label class="sd-search"><span>⌕</span><input id="scenario-filter" type="search" placeholder="Пошук за назвою, кодом або категорією"></label>
+      <select id="category-filter"><option value="">Усі категорії</option></select>
+    </div>
+    <div class="sd-scenario-grid" id="scenario-list">
+      {% for item in items %}
+      <article class="sd-scenario-card" data-search="{{ item.title|lower }} {{ item.code|lower }} {{ item.category|lower }}" data-category="{{ item.category|default:'Інше' }}" data-status="{{ item.status }}" data-template="{% if item.template %}1{% else %}0{% endif %}">
+        <div class="sd-card-top"><span class="sd-badge">{{ item.category|default:"Інше" }}</span><span class="sd-status sd-status-{{ item.status }}">{{ item.status }}</span></div>
+        <h3>{{ item.title }}</h3>
+        <code>{{ item.code }}</code>
+        <div class="sd-scenario-meta"><span>{{ item.field_count }} полів</span><span>v{{ item.version }}</span><span>{% if item.template %}DOCX підключено{% else %}Без DOCX{% endif %}</span></div>
+        <div class="sd-card-actions"><a class="sd-btn sd-btn-secondary" href="{% url 'sls_document_engine:designer_edit' item.code %}">Редагувати</a></div>
+      </article>
+      {% empty %}<div class="sd-empty">Сценарії не знайдені.</div>{% endfor %}
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const cards=[...document.querySelectorAll('.sd-scenario-card')], q=document.getElementById('scenario-filter'), cat=document.getElementById('category-filter');
+  [...new Set(cards.map(c=>c.dataset.category))].sort().forEach(v=>cat.insertAdjacentHTML('beforeend',`<option>${v}</option>`));
+  document.getElementById('active-count').textContent=cards.filter(c=>c.dataset.status==='active').length;
+  document.getElementById('template-count').textContent=cards.filter(c=>c.dataset.template==='1').length;
+  const apply=()=>cards.forEach(c=>c.hidden=!c.dataset.search.includes(q.value.trim().toLowerCase())||(cat.value&&c.dataset.category!==cat.value));
+  q.addEventListener('input',apply); cat.addEventListener('change',apply);
+})();
+</script>
+{% endblock %}

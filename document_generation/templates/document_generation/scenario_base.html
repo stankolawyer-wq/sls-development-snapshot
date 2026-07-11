@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}SLS Document Builder{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{% static 'sls/css/sls-ui.css' %}">
+  <style>
+    body{font-family:Arial,sans-serif;background:#f5f7fb;margin:0;color:#172033}.slsdb-header{background:linear-gradient(135deg,#111827,#0b5bd3);color:#fff;padding:24px 36px}.slsdb-header a{color:#fff}.slsdb-wrap{max-width:1240px;margin:24px auto;padding:0 24px}.slsdb-card{background:#fff;border-radius:18px;box-shadow:0 8px 25px rgba(15,23,42,.08);padding:24px;margin-bottom:18px}.slsdb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.slsdb-btn,.button.slsdb-btn{display:inline-block;border:0;border-radius:12px;background:#0b5bd3;color:#111!important;padding:10px 16px;text-decoration:none!important;font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(11,91,211,.18)}.slsdb-btn:visited,.slsdb-btn:hover{color:#111!important}.slsdb-btn.secondary{background:#e5e7eb;color:#111!important}.slsdb-btn.print{background:#138a36;color:#111!important}.slsdb-btn.white{background:#fff;color:#111!important;border:1px solid #cbd5e1}.slsdb-field{margin-bottom:16px}.slsdb-field label{display:block;font-weight:800;margin-bottom:6px}.slsdb-field input,.slsdb-field select,.slsdb-field textarea{width:100%;box-sizing:border-box;border:1px solid #d8dee9;border-radius:10px;padding:10px;font-size:15px;background:#fff;color:#111}.slsdb-field textarea{min-height:78px}.slsdb-help{font-size:12px;color:#6b7280;margin-top:4px}.slsdb-preview{background:#fff;color:#111;max-width:900px;margin:0 auto;padding:42px 56px;border:1px solid #ddd;box-shadow:0 8px 30px rgba(0,0,0,.08);font-family:'Times New Roman',serif;font-size:16px;line-height:1.35}.slsdb-preview h1{text-align:center;font-size:20px;text-transform:uppercase}.slsdb-preview h2{font-size:18px;margin-top:20px}.slsdb-preview .doc-right{margin-left:auto;width:52%}.slsdb-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.messages{list-style:none;padding:0}.messages li{padding:10px 14px;border-radius:10px;background:#e8f5e9;margin-bottom:8px}.slsdb-source-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.slsdb-source-row .slsdb-field{flex:1 1 220px;margin-bottom:0}.slsdb-result{border:1px solid #e5e7eb;border-radius:14px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff}.slsdb-result strong{display:block;margin-bottom:4px}.slsdb-badge{display:inline-block;border-radius:999px;background:#eef2ff;color:#111;padding:4px 10px;font-size:12px;font-weight:900}.slsdb-form-group{border:1px solid #e5e7eb;border-radius:18px;margin:18px 0;overflow:hidden;background:#fff}.slsdb-form-group-title{background:#0b5bd3;color:#111;font-weight:900;padding:12px 16px}.slsdb-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px}.slsdb-cell{background:#f8fafc;border:1px solid #e5e7eb;border-radius:14px;padding:12px}.slsdb-cell.full{grid-column:1/-1}.slsdb-cell.third{grid-column:auto}.slsdb-autofill{font-size:11px;color:#2563eb;font-weight:800;margin-top:4px}.slsdb-selected{background:#ecfdf5;border:1px solid #86efac;border-radius:14px;padding:12px;margin-top:10px}.slsdb-warning{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:12px;margin-top:10px}.slsdb-small{font-size:12px;color:#475569}@media(max-width:760px){.slsdb-form-grid{grid-template-columns:1fr}.slsdb-preview{padding:28px 22px}.slsdb-preview .doc-right{width:100%}}@media print{body{background:#fff}.slsdb-header,.slsdb-actions,.no-print{display:none!important}.slsdb-wrap{max-width:none;margin:0;padding:0}.slsdb-card{box-shadow:none;padding:0}.slsdb-preview{box-shadow:none;border:0;max-width:none;padding:0;font-size:14pt}}
+  </style>
+</head>
+<body>
+<header class="slsdb-header no-print">
+  <div style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.85">SLS Enterprise · Document Builder Scenario Engine</div>
+  <h1 style="margin:6px 0 4px">SLS Document Builder</h1>
+  <div>Сценарії · пошук джерела SLS · автозаповнення · якісний DOCX · попередній перегляд · друк</div>
+  <div style="margin-top:10px"><a href="/">Dashboard</a> · <a href="/admin/">Адмін</a> · <a href="/document-builder/">SLS DB</a></div>
+</header>
+<main class="slsdb-wrap">
+  {% if messages %}<ul class="messages">{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

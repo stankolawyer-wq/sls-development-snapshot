@@ -1,0 +1,65 @@
+{% extends "document_generation/scenario_base.html" %}
+{% block title %}{{ scenario }}{% endblock %}
+{% block content %}
+<div class="slsdb-card">
+  <h2>{{ scenario }}</h2>
+  <p>Цей майстер працює за сценарієм документа: спочатку вибирається джерело SLS, далі система автоматично підтягує відомі реквізити, а незаповнені дані вводяться вручну в окремі якісні поля.</p>
+  {% if source_obj %}
+    <div class="slsdb-selected"><span class="slsdb-badge">Вибрано: {{ source_type_label }}</span><br><strong>{{ source_obj_label }}</strong><div class="slsdb-small">Дані з цього джерела вже підставлені в анкету нижче. Їх можна уточнити вручну перед генерацією.</div></div>
+  {% else %}
+    <div class="slsdb-warning"><strong>Джерело ще не вибрано.</strong><br>Документ можна заповнити вручну, але максимальна автоматизація працює після вибору договору, досьє, разової послуги або судової справи.</div>
+  {% endif %}
+</div>
+
+<div class="slsdb-card no-print">
+  <h2>1. Пошук і вибір джерела SLS</h2>
+  <form method="get" class="slsdb-source-row">
+    <input type="hidden" name="scenario" value="{{ scenario.pk }}">
+    <div class="slsdb-field">{{ source_form.object_type.label_tag }}{{ source_form.object_type }}</div>
+    <div class="slsdb-field">{{ source_form.q.label_tag }}{{ source_form.q }}</div>
+    <button class="slsdb-btn" type="submit">Шукати</button>
+    <a class="slsdb-btn white" href="/document-builder/">Інший сценарій</a>
+  </form>
+  {% if search_results %}
+    <h3>Результати пошуку</h3>
+    {% for item in search_results %}
+      <div class="slsdb-result">
+        <div><span class="slsdb-badge">{{ item.type_label }}</span><strong>{{ item.label }}</strong></div>
+        <a class="slsdb-btn white" href="{% url 'sls_db_start_scenario' scenario.pk %}?object_type={{ item.object_type }}&object_id={{ item.object_id }}{% if current_q %}&q={{ current_q|urlencode }}{% endif %}">Вибрати і автозаповнити</a>
+      </div>
+    {% endfor %}
+  {% elif current_q %}
+    <div class="slsdb-warning">За цим запитом нічого не знайдено. Спробуй ПІБ, номер договору, номер досьє, номер справи або телефон.</div>
+  {% endif %}
+</div>
+
+<form method="post" class="slsdb-card">
+  {% csrf_token %}
+  <input type="hidden" name="object_type" value="{{ object_type }}">
+  <input type="hidden" name="object_id" value="{{ object_id }}">
+  <h2>2. Анкета документа</h2>
+  <p>Кожний реквізит документа має окрему ячейку. Поля з позначкою “Автозаповнення з SLS” підтягнуті з вибраного джерела, але їх можна змінити перед генерацією.</p>
+  {% for group in form.grouped_fields %}
+    <section class="slsdb-form-group">
+      <div class="slsdb-form-group-title">{{ group.label }}</div>
+      <div class="slsdb-form-grid">
+        {% for item in group.fields %}
+          <div class="slsdb-cell {{ item.meta.width }}">
+            <div class="slsdb-field">
+              {{ item.field.label_tag }}
+              {{ item.field }}
+              {% if item.meta.source %}<div class="slsdb-autofill">Автозаповнення з SLS: {{ item.meta.source }}</div>{% endif %}
+              {% if item.field.help_text %}<div class="slsdb-help">{{ item.field.help_text }}</div>{% endif %}
+              {% if item.field.errors %}<div style="color:#b91c1c">{{ item.field.errors }}</div>{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+  <div class="slsdb-actions">
+    <button class="slsdb-btn" name="action" value="preview" type="submit">Попередній перегляд</button>
+    <button class="slsdb-btn secondary" name="action" value="save_docx" type="submit">Зберегти якісний DOCX</button>
+  </div>
+</form>
+{% endblock %}

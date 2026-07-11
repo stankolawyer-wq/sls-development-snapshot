@@ -1,0 +1,26 @@
+{
+  "backup": "D:\\DCRM Law firm of Yuriy Stanko\\06_Код CRM\\document_scenarios_backup_20260711_151025",
+  "legacy": "D:\\DCRM Law firm of Yuriy Stanko\\06_Код CRM\\sls_legacy_scenario_files_20260711_151025",
+  "scenarios": [
+    {
+      "code": "advocate_request",
+      "json_source": "D:\\DCRM Law firm of Yuriy Stanko\\06_Код CRM\\sls_document_engine\\canonical_seed\\advocate_request\\scenario.json",
+      "docx_source": "D:\\DCRM Law firm of Yuriy Stanko\\06_Код CRM\\sls_document_studio\\docx_templates\\advocate_request_enterprise.docx",
+      "score": [
+        10,
+        0,
+        0
+      ]
+    },
+    {
+      "code": "civil.statement_absence_hearing",
+      "json_source": "D:\\DCRM Law firm of Yuriy Stanko\\06_Код CRM\\document_scenarios\\civil.statement_absence_hearing.json",
+      "docx_source": "D:\\DCRM Law firm of Yuriy Stanko\\06_Код CRM\\document_scenarios\\templates\\statement_absence_hearing.docx",
+      "score": [
+        35,
+        0,
+        0
+      ]
+    }
+  ]
+}

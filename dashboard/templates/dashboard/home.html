@@ -1,0 +1,325 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ system_name }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'sls/css/sls-ui.css' %}">
+</head>
+<body class="sls-dashboard-page sls-dashboard-v2 sls-dashboard-final">
+    <header class="sls-dashboard-hero sls-dashboard-hero-compact">
+        <div class="sls-dashboard-hero-main">
+            <div>
+                <div class="sls-dashboard-kicker">SLS Enterprise · Dashboard PRO</div>
+                <h1>SLS – Stanko Legal System</h1>
+                <div class="sls-dashboard-subtitle">Робоча панель адвокатського бюро — {{ today }}</div>
+                <div class="sls-dashboard-subtitle">Version {{ system_version }}</div>
+            </div>
+            <div class="sls-dashboard-clock" data-sls-clock>—</div>
+        </div>
+
+        <nav class="sls-dashboard-nav sls-dashboard-nav-compact">
+            <a href="/">🏠 Dashboard</a>
+            <a href="/search/">🔎 Пошук</a>
+            <a href="/admin/clients/client/">👥 Досьє</a>
+            <a href="/admin/intakes/intake/">📥 Звернення</a>
+            <a href="/admin/cases/case/">⚖ Справи</a>
+            <a href="/admin/documents/document/">📄 Документи</a>
+            <a href="/document-platform/">🧠 SLS Platform</a>
+            <a href="/admin/calendar_events/calendarevent/">📅 Календар</a>
+            <a href="/admin/payments/payment/">💰 Фінанси</a>
+            <a href="/admin/tasks/task/">✅ Завдання</a>
+        </nav>
+    </header>
+
+    <section class="sls-dashboard-global-search-strip">
+        <form method="get" action="/search/" class="sls-global-search-form compact">
+            <input type="search" name="q" placeholder="🔎 Глобальний пошук: ПІБ, телефон, № справи, договір, документ, платіж...">
+            <button type="submit">Шукати</button>
+        </form>
+    </section>
+
+    <main class="sls-dashboard-wrap">
+        <section class="sls-command-strip sls-command-strip-final">
+            <div>
+                <div class="sls-command-title">Швидкі дії</div>
+                <div class="sls-command-subtitle">Основні дії винесені на один екран. Кнопки контрастні й не зливаються з шапкою.</div>
+            </div>
+            <div class="sls-dashboard-actions sls-dashboard-actions-final">
+                <a class="sls-dashboard-action action-intake" href="/admin/intakes/intake/add/">➕ Нове звернення</a>
+                <a class="sls-dashboard-action action-service" href="/admin/intakes/intake/add/?intake_type=single_service">📋 Нова разова послуга</a>
+                <a class="sls-dashboard-action action-client" href="/admin/clients/client/add/">👤 Нове досьє</a>
+                <a class="sls-dashboard-action action-case" href="/admin/cases/case/add/">⚖ Нова справа</a>
+                <a class="sls-dashboard-action action-contract" href="/admin/contracts/contract/add/">📑 Договір</a>
+                <a class="sls-dashboard-action action-payment" href="/admin/payments/payment/add/">💰 Платіж</a>
+                <a class="sls-dashboard-action action-task" href="/admin/tasks/task/add/">✅ Завдання</a>
+                <a class="sls-dashboard-action action-document" style="color:#111 !important;font-weight:900;" href="/document-platform/">🧠 SLS Document Platform</a>
+            </div>
+        </section>
+
+        <section class="sls-attention-panel">
+            <div class="sls-section-head">
+                <div>
+                    <h2>Потрібна увага</h2>
+                    <p>Строки, борги, завдання та події, які варто перевірити першими.</p>
+                </div>
+            </div>
+            <div class="sls-attention-grid">
+                {% for item in attention_items %}
+                    <a class="sls-attention-card {{ item.level }}" href="{{ item.url }}">
+                        <span class="sls-attention-icon">{{ item.icon }}</span>
+                        <span class="sls-attention-body">
+                            <strong>{{ item.title }}</strong>
+                            <span>{{ item.subtitle }}</span>
+                        </span>
+                        <span class="sls-attention-value">{{ item.value }}</span>
+                    </a>
+                {% empty %}
+                    <div class="sls-attention-empty">Сьогодні немає критичних питань. Можна працювати за планом.</div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="sls-kpi-grid enterprise sls-kpi-grid-final">
+            <a class="sls-kpi" href="/admin/intakes/intake/?status__exact=new"><div class="sls-kpi-title">📥 Нові звернення</div><div class="sls-kpi-value">{{ new_intakes_count }}</div><div class="sls-kpi-hint">Нові заявки</div></a>
+            <a class="sls-kpi" href="/admin/clients/client/"><div class="sls-kpi-title">👥 Досьє</div><div class="sls-kpi-value">{{ clients_count }}</div><div class="sls-kpi-hint">Картки клієнтів</div></a>
+            <a class="sls-kpi" href="/admin/cases/case/?archive_status__exact=active"><div class="sls-kpi-title">⚖ Активні справи</div><div class="sls-kpi-value">{{ active_cases_count }}</div><div class="sls-kpi-hint">У роботі</div></a>
+            <a class="sls-kpi" href="/admin/hearings/hearing/"><div class="sls-kpi-title">📅 Засідання сьогодні</div><div class="sls-kpi-value">{{ today_hearings_count }}</div><div class="sls-kpi-hint">Судові події</div></a>
+            <a class="sls-kpi" href="/admin/tasks/task/"><div class="sls-kpi-title">✅ Завдання сьогодні</div><div class="sls-kpi-value">{{ today_tasks_count }}</div><div class="sls-kpi-hint">До виконання</div></a>
+            <a class="sls-kpi" href="/admin/tasks/task/"><div class="sls-kpi-title">⚠ Прострочені</div><div class="sls-kpi-value red">{{ overdue_tasks_count }}</div><div class="sls-kpi-hint">Контроль строків</div></a>
+            <a class="sls-kpi" href="/admin/documents/document/"><div class="sls-kpi-title">📄 Документи</div><div class="sls-kpi-value">{{ documents_count }}</div><div class="sls-kpi-hint">Досьє і справи</div></a>
+            <a class="sls-kpi" href="/admin/contracts/contract/"><div class="sls-kpi-title">📑 Договори</div><div class="sls-kpi-value">{{ contracts_count }}</div><div class="sls-kpi-hint">Усі договори</div></a>
+        </section>
+
+        <section class="sls-finance-board sls-finance-board-final">
+            <div class="sls-finance-card main">
+                <div class="sls-card-label">Фінансовий віджет</div>
+                <div class="sls-finance-row"><span>Нараховано</span><strong>{{ total_charged }} грн</strong></div>
+                <div class="sls-finance-row green"><span>Сплачено · {{ finance_paid_pct }}%</span><strong>{{ total_paid }} грн</strong></div>
+                <div class="sls-progress"><span style="width: {{ finance_paid_pct }}%"></span></div>
+                <div class="sls-finance-row red"><span>Борг · {{ finance_debt_pct }}%</span><strong>{{ total_debt }} грн</strong></div>
+                <div class="sls-progress debt"><span style="width: {{ finance_debt_pct }}%"></span></div>
+            </div>
+            <a class="sls-finance-card" href="/admin/payments/payment/?status__exact=paid"><span>💵 Сьогодні</span><strong>{{ paid_today }} грн</strong></a>
+            <a class="sls-finance-card" href="/admin/payments/payment/?status__exact=paid"><span>📅 За місяць</span><strong>{{ paid_month }} грн</strong></a>
+            <a class="sls-finance-card" href="/admin/payments/payment/?status__exact=unpaid"><span>⏳ Очікується</span><strong>{{ total_expected }} грн</strong></a>
+            <a class="sls-finance-card" href="/admin/payments/payment/?payment_type__exact=court_fee"><span>⚖ Судові витрати</span><strong>{{ court_fees_month }} грн</strong></a>
+        </section>
+
+        <section class="sls-panel sls-hearings-panel">
+            <div class="sls-section-head compact">
+                <div>
+                    <h2>⚖ Найближчі судові засідання</h2>
+                    <p>Найближчі слухання з прив'язкою до справи, особи та суду.</p>
+                </div>
+                <a class="sls-pill" href="/admin/hearings/hearing/">Усі засідання</a>
+            </div>
+            <table class="sls-table sls-table-compact">
+                <tr><th>Дата</th><th>Час</th><th>Справа</th><th>Особа</th><th>Суд</th></tr>
+                {% for hearing in next_hearings %}
+                <tr>
+                    <td>{{ hearing.hearing_date }}</td>
+                    <td>{% if hearing.hearing_time %}{{ hearing.hearing_time|time:"H:i" }}{% else %}—{% endif %}</td>
+                    <td><a class="sls-pill" href="/admin/hearings/hearing/{{ hearing.pk }}/change/">{{ hearing.case.court_case_number|default:hearing.case.case_code }}</a></td>
+                    <td><a class="sls-link" href="/admin/cases/case/{{ hearing.case.pk }}/change/">{{ hearing.case.subject_display_name }}</a></td>
+                    <td>{% if hearing.court_name %}{{ hearing.court_name }}{% else %}{{ hearing.case.court_name }}{% endif %}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="sls-empty">Найближчих судових засідань немає</td></tr>
+                {% endfor %}
+            </table>
+        </section>
+
+        <div class="sls-dashboard-grid enterprise">
+            <div>
+                <section class="sls-panel sls-calendar-pro-panel">
+                    <h2>📅 Calendar Preview</h2>
+                    <div class="sls-mini-calendar">
+                        <div class="sls-mini-calendar-head">
+                            <strong>Міні-календар</strong>
+                            <span>{{ mini_calendar.title }}</span>
+                        </div>
+                        <div class="sls-mini-calendar-weekdays">
+                            {% for wd in mini_calendar.weekdays %}<span>{{ wd }}</span>{% endfor %}
+                        </div>
+                        <div class="sls-mini-calendar-grid">
+                            {% for week in mini_calendar.weeks %}
+                                {% for day in week %}
+                                    {% if day.empty %}
+                                        <span class="sls-mini-calendar-day empty"></span>
+                                    {% else %}
+                                        <a class="sls-mini-calendar-day {% if day.is_today %}today{% endif %} {% if day.has_items %}has-items{% endif %}" href="{{ day.url }}" title="{{ day.date }} · подій: {{ day.total }}">
+                                            <strong>{{ day.day }}</strong>
+                                            {% if day.has_items %}<em>{{ day.total }}</em>{% endif %}
+                                        </a>
+                                    {% endif %}
+                                {% endfor %}
+                            {% endfor %}
+                        </div>
+                        <div class="sls-mini-calendar-legend">
+                            <span><i class="dot blue"></i> події / засідання / задачі</span>
+                            <span><i class="dot green"></i> сьогодні</span>
+                        </div>
+                    </div>
+                    <div class="sls-calendar-preview">
+                        <div class="sls-calendar-column">
+                            <h3>Сьогодні</h3>
+                            {% for event in today_events %}
+                                <a class="sls-calendar-item" {% if event.admin_change_url %}href="{{ event.admin_change_url }}"{% endif %}>
+                                    <strong>{% if event.event_time %}{{ event.event_time|time:"H:i" }}{% else %}—{% endif %}</strong>
+                                    <span>{{ event.title }}</span>
+                                    <em>{{ event.party_name }}</em>
+                                </a>
+                            {% empty %}
+                                <div class="sls-empty compact">На сьогодні подій немає</div>
+                            {% endfor %}
+                        </div>
+                        <div class="sls-calendar-column">
+                            <h3>Найближчі 7 днів</h3>
+                            {% for event in upcoming_events %}
+                                <a class="sls-calendar-item" {% if event.admin_change_url %}href="{{ event.admin_change_url }}"{% endif %}>
+                                    <strong>{{ event.event_date }} {% if event.event_time %}{{ event.event_time|time:"H:i" }}{% endif %}</strong>
+                                    <span>{{ event.title }}</span>
+                                    <em>{{ event.party_name }}</em>
+                                </a>
+                            {% empty %}
+                                <div class="sls-empty compact">Подій немає</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sls-panel">
+                    <h2>💰 Останні платежі</h2>
+                    <table class="sls-table">
+                        <tr><th>Дата</th><th>Клієнт / особа</th><th>Сума</th><th>Призначення</th><th>Об'єкт</th><th>Статус</th></tr>
+                        {% for payment in recent_payments %}
+                        <tr>
+                            <td>{% if payment.admin_change_url %}<a class="sls-link" href="{{ payment.admin_change_url }}">{{ payment.payment_date }}</a>{% else %}{{ payment.payment_date }}{% endif %}</td>
+                            <td>{% if payment.related_party_admin_url %}<a class="sls-link" href="{{ payment.related_party_admin_url }}">{{ payment.related_party_name }}</a>{% else %}{{ payment.related_party_name }}{% endif %}</td>
+                            <td>{% if payment.admin_change_url %}<a class="sls-link" href="{{ payment.admin_change_url }}">{{ payment.amount }} грн</a>{% else %}<strong>{{ payment.amount }} грн</strong>{% endif %}</td>
+                            <td>{{ payment.get_payment_type_display }}</td>
+                            <td>{% if payment.related_object_admin_url %}<a class="sls-pill" href="{{ payment.related_object_admin_url }}">{{ payment.related_object_label }}</a>{% else %}<span class="sls-pill">{{ payment.related_object_label }}</span>{% endif %}</td>
+                            <td>{% if payment.status == "paid" %}<span class="sls-status-paid">✅ Оплачено</span>{% else %}<span class="sls-status-unpaid">⏳ Не оплачено</span>{% endif %}</td>
+                        </tr>
+                        {% empty %}<tr><td colspan="6" class="sls-empty">Платежів ще немає</td></tr>{% endfor %}
+                    </table>
+                </section>
+
+                <section class="sls-panel">
+                    <h2>⚖ Recent Cases</h2>
+                    <table class="sls-table">
+                        <tr><th>№ SLS</th><th>Особа</th><th>Предмет</th><th>Стадія</th></tr>
+                        {% for case in hot_cases %}
+                        <tr>
+                            <td><a class="sls-pill" href="/admin/cases/case/{{ case.pk }}/change/">{{ case.case_code }}</a></td>
+                            <td>{{ case.subject_display_name }}</td>
+                            <td>{{ case.subject }}</td>
+                            <td><span class="sls-stage-pill">{{ case.get_stage_display }}</span></td>
+                        </tr>
+                        {% empty %}<tr><td colspan="4" class="sls-empty">Активних справ немає</td></tr>{% endfor %}
+                    </table>
+                </section>
+
+                <section class="sls-panel sls-charts-pro-panel">
+                    <h2>📊 Charts</h2>
+                    <div class="sls-mini-chart-grid">
+                        <div class="sls-mini-chart-card">
+                            <h3>Звернення за 6 місяців</h3>
+                            {% for row in monthly_dashboard_stats %}
+                                <div class="sls-mini-bar-row"><span>{{ row.label }}</span><div class="sls-mini-bar"><i style="width: {{ row.intakes_pct }}%"></i></div><strong>{{ row.intakes }}</strong></div>
+                            {% empty %}<div class="sls-empty compact">Немає даних</div>{% endfor %}
+                        </div>
+                        <div class="sls-mini-chart-card">
+                            <h3>Оплати за 6 місяців</h3>
+                            {% for row in monthly_dashboard_stats %}
+                                <div class="sls-mini-bar-row"><span>{{ row.label }}</span><div class="sls-mini-bar green"><i style="width: {{ row.paid_pct }}%"></i></div><strong>{{ row.paid }} грн</strong></div>
+                            {% empty %}<div class="sls-empty compact">Немає даних</div>{% endfor %}
+                        </div>
+                        <div class="sls-mini-chart-card">
+                            <h3>Нові клієнти</h3>
+                            {% for row in monthly_dashboard_stats %}
+                                <div class="sls-mini-bar-row"><span>{{ row.label }}</span><div class="sls-mini-bar violet"><i style="width: {{ row.clients_pct }}%"></i></div><strong>{{ row.clients }}</strong></div>
+                            {% empty %}<div class="sls-empty compact">Немає даних</div>{% endfor %}
+                        </div>
+                    </div>
+                    <div class="sls-chart-grid compact-bottom">
+                        <div class="sls-chart-card">
+                            <h3>Справи за стадіями</h3>
+                            {% for row in case_stage_stats %}
+                                <a class="sls-chart-row" href="{{ row.url }}"><span>{{ row.label }}</span><strong>{{ row.count }}</strong></a>
+                            {% empty %}<div class="sls-empty compact">Немає даних</div>{% endfor %}
+                        </div>
+                        <div class="sls-chart-card">
+                            <h3>Оплати за призначенням</h3>
+                            {% for row in payment_type_stats %}
+                                <a class="sls-chart-row" href="{{ row.url }}"><span>{{ row.label }}</span><strong>{{ row.amount }} грн</strong></a>
+                            {% empty %}<div class="sls-empty compact">Немає даних</div>{% endfor %}
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div>
+                <section class="sls-panel">
+                    <h2>🔴 Прострочені завдання</h2>
+                    <table class="sls-table">
+                        <tr><th>Дата</th><th>Завдання</th><th>Особа</th><th>Пріоритет</th></tr>
+                        {% for task in overdue_tasks %}
+                        <tr>
+                            <td class="sls-danger">{{ task.deadline }}</td>
+                            <td><a class="sls-link" href="/admin/tasks/task/{{ task.pk }}/change/">{{ task.title }}</a></td>
+                            <td>{{ task.related_subject }}</td>
+                            <td>{{ task.get_priority_display }}</td>
+                        </tr>
+                        {% empty %}<tr><td colspan="4" class="sls-empty">Прострочених завдань немає</td></tr>{% endfor %}
+                    </table>
+                </section>
+
+                <section class="sls-panel">
+                    <h2>🕒 Activity Feed</h2>
+                    <div class="sls-activity-feed timeline">
+                        {% for item in activity_feed %}
+                        <a class="sls-activity-item" {% if item.url %}href="{{ item.url }}"{% endif %}>
+                            <span class="sls-activity-icon">{{ item.icon }}</span>
+                            <span class="sls-activity-body"><strong>{{ item.title }}</strong><em>{{ item.subtitle }}</em></span>
+                            <span class="sls-activity-date">{{ item.date }}</span>
+                        </a>
+                        {% empty %}<div class="sls-empty">Активності ще немає</div>{% endfor %}
+                    </div>
+                </section>
+
+                <section class="sls-panel">
+                    <h2>📄 Останні документи</h2>
+                    <table class="sls-table">
+                        <tr><th>Дата</th><th>Документ</th><th>Справа</th></tr>
+                        {% for document in latest_documents %}
+                        <tr>
+                            <td>{{ document.document_date|default:document.created_at }}</td>
+                            <td><a class="sls-link" href="/admin/documents/document/{{ document.pk }}/change/">📄 {{ document.title }}</a></td>
+                            <td><a class="sls-pill" href="/admin/cases/case/{{ document.case.pk }}/change/">{{ document.case.case_code }}</a></td>
+                        </tr>
+                        {% empty %}<tr><td colspan="3" class="sls-empty">Документів немає</td></tr>{% endfor %}
+                    </table>
+                </section>
+
+                <section class="sls-panel">
+                    <h2>👥 Recent Clients</h2>
+                    <table class="sls-table">
+                        <tr><th>№</th><th>Клієнт / суб’єкт</th><th>Client 360</th></tr>
+                        {% for client in last_clients %}
+                        <tr>
+                            <td><a class="sls-pill" href="/admin/clients/client/{{ client.pk }}/change/">{{ client.dossier_number }}</a></td>
+                            <td><a class="sls-link" href="/admin/clients/client/{{ client.pk }}/change/">{{ client.subject_name }}</a></td>
+                            <td><a class="sls-pill" href="/admin/clients/client/{{ client.pk }}/360/">360</a></td>
+                        </tr>
+                        {% empty %}<tr><td colspan="3" class="sls-empty">Досьє ще немає</td></tr>{% endfor %}
+                    </table>
+                </section>
+            </div>
+        </div>
+    </main>
+    <script src="{% static 'sls/js/sls-dashboard.js' %}"></script>
+</body>
+</html>

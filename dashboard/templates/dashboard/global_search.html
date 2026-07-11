@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Global Search · {{ system_name }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'sls/css/sls-ui.css' %}">
+</head>
+<body class="sls-dashboard-page sls-global-search-page">
+    <header class="sls-dashboard-hero sls-dashboard-hero-compact">
+        <div class="sls-dashboard-hero-main">
+            <div>
+                <div class="sls-dashboard-kicker">SLS Enterprise · Global Search</div>
+                <h1>🔎 Глобальний пошук SLS</h1>
+                <div class="sls-dashboard-subtitle">Один пошук по досьє, зверненнях, договорах, справах, документах, платежах, засіданнях і завданнях.</div>
+            </div>
+        </div>
+        <nav class="sls-dashboard-nav sls-dashboard-nav-compact">
+            <a href="/">🏠 Dashboard</a>
+            <a href="/search/">🔎 Global Search</a>
+            <a href="/admin/clients/client/">👥 Досьє</a>
+            <a href="/admin/cases/case/">⚖ Справи</a>
+            <a href="/admin/documents/document/">📄 Документи</a>
+            <a href="/admin/payments/payment/">💰 Фінанси</a>
+        </nav>
+    </header>
+
+    <main class="sls-dashboard-wrap">
+        <section class="sls-global-search-box">
+            <form method="get" action="/search/" class="sls-global-search-form">
+                <input type="search" name="q" value="{{ query }}" placeholder="Введіть ПІБ, телефон, номер справи, договір, ЄДРПОУ, документ, суд, суму..." autofocus>
+                <button type="submit">🔎 Шукати</button>
+            </form>
+            <div class="sls-global-search-hint">
+                Приклади: <strong>Процайло</strong>, <strong>444/2479/26</strong>, <strong>0056</strong>, <strong>ЄДРПОУ</strong>, <strong>1000</strong>, <strong>Жовківський районний суд</strong>.
+            </div>
+        </section>
+
+        {% if search.query %}
+            <section class="sls-panel sls-global-search-summary">
+                <div class="sls-section-head compact">
+                    <div>
+                        <h2>Результати пошуку</h2>
+                        <p>Запит: <strong>{{ search.query }}</strong>. Знайдено: <strong>{{ search.total }}</strong>.</p>
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+
+        {% if search.message %}
+            <section class="sls-panel">
+                <div class="sls-empty">{{ search.message }}</div>
+            </section>
+        {% endif %}
+
+        <div class="sls-global-search-results">
+            {% for group in search.groups %}
+                <section class="sls-panel sls-search-group">
+                    <div class="sls-section-head compact">
+                        <div>
+                            <h2>{{ group.label }}</h2>
+                            <p>Знайдено у розділі: {{ group.count }}</p>
+                        </div>
+                    </div>
+                    <div class="sls-search-result-list">
+                        {% for item in group.results %}
+                            {% if item.url %}<a class="sls-search-result" href="{{ item.url }}">{% else %}<div class="sls-search-result">{% endif %}
+                                <span class="sls-search-icon">{{ item.icon }}</span>
+                                <span class="sls-search-body">
+                                    <strong>{{ item.title }}</strong>
+                                    <span>{{ item.subtitle }}</span>
+                                    {% if item.meta %}<em>{{ item.meta }}</em>{% endif %}
+                                </span>
+                                {% if item.badge %}<span class="sls-pill">{{ item.badge }}</span>{% endif %}
+                            {% if item.url %}</a>{% else %}</div>{% endif %}
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>

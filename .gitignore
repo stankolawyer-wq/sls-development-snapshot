@@ -1,0 +1,43 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local Git for Windows installation accidentally stored in project
+Git/
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Database and client data
+db.sqlite3
+db.sqlite3-journal
+media/
+
+# Runtime/generated files
+staticfiles/
+*.log
+
+# SLS migration backups and legacy storage
+document_scenarios_backup_*/
+sls_legacy_scenario_files_*/
+sls_document_engine/canonical_seed/
+
+# Archives
+*.zip
+*.rar
+*.7z
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

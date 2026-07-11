@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>{{ title }} · SLS Document Viewer</title>
+    <style>
+        :root { --blue:#0b4fbd; --dark:#18233d; --green:#14854f; --gold:#c97919; --bg:#eef2f7; }
+        body { margin:0; font-family: Arial, sans-serif; background:var(--bg); color:#162033; }
+        header { background:linear-gradient(135deg,#17213b,#0b57c9); color:white; padding:22px 36px; }
+        header .kicker { font-size:12px; letter-spacing:.08em; text-transform:uppercase; opacity:.9; font-weight:800; }
+        header h1 { margin:6px 0 4px; font-size:28px; }
+        header a { color:white; font-weight:800; }
+        .wrap { max-width:1180px; margin:24px auto; padding:0 20px; }
+        .panel { background:white; border-radius:18px; padding:18px 22px; box-shadow:0 12px 30px rgba(15,23,42,.08); margin-bottom:18px; }
+        .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+        .btn { display:inline-block; padding:10px 16px; border-radius:12px; font-weight:900; text-decoration:none; border:0; cursor:pointer; }
+        .btn.green { background:var(--green); color:white; }
+        .btn.blue { background:var(--blue); color:white; }
+        .btn.gold { background:var(--gold); color:#111; }
+        .btn.white { background:white; color:#111; border:1px solid #cbd5e1; }
+        code { background:#f1f5f9; padding:4px 6px; border-radius:6px; word-break:break-all; }
+        .viewer-frame { width:100%; height:82vh; border:0; border-radius:14px; background:white; box-shadow:0 12px 30px rgba(15,23,42,.12); }
+        .fallback { background:white; width:210mm; min-height:297mm; margin:0 auto 40px; padding:22mm 18mm; box-sizing:border-box; box-shadow:0 12px 30px rgba(15,23,42,.12); font-family:'Times New Roman', serif; font-size:14pt; line-height:1.35; }
+        .fallback table { border-collapse:collapse; width:100%; margin:10px 0; }
+        .fallback td { border:1px solid #888; padding:6px; vertical-align:top; }
+        .notice { background:#fff8db; border-left:5px solid #f59e0b; padding:12px 14px; border-radius:10px; margin-bottom:18px; }
+        .small { color:#64748b; font-size:13px; }
+        @media print {
+            header,.panel,.notice { display:none !important; }
+            body { background:white; }
+            .wrap { margin:0; padding:0; max-width:none; }
+            .viewer-frame { width:100%; height:100vh; box-shadow:none; border-radius:0; }
+            .fallback { box-shadow:none; margin:0; width:auto; min-height:auto; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="kicker">SLS Enterprise · Global Document Viewer</div>
+    <h1>SLS Document Viewer</h1>
+    <div><a href="/">Dashboard</a> · <a href="/document-platform/">Document Platform</a> · <a href="/admin/">Адмін</a></div>
+</header>
+<div class="wrap">
+    <div class="panel">
+        <h2 style="margin-top:0;">{{ title }}</h2>
+        {% if source %}<p><b>Джерело:</b> {{ source }}</p>{% endif %}
+        <p><b>Файл:</b> <code>{{ document_path }}</code></p>
+        <div class="actions">
+            <a class="btn green" href="{{ download_url }}">⬇ Завантажити оригінал</a>
+            {% if has_pdf %}
+                <a class="btn blue" href="{{ pdf_url }}" target="_blank">👁 Відкрити PDF</a>
+                <a class="btn gold" href="{{ print_url }}" target="_blank">🖨 Друк</a>
+            {% else %}
+                <a class="btn gold" href="javascript:window.print()">🖨 Друк HTML-preview</a>
+            {% endif %}
+            {% if return_url %}<a class="btn white" href="{{ return_url }}">↩ Повернутися до джерела</a>{% endif %}
+        </div>
+        {% if has_pdf %}<p class="small">Preview нижче побудовано з PDF, створеного з цього самого DOCX. Якщо браузер не покаже PDF усередині сторінки — використовуйте кнопку «Відкрити PDF».</p>{% endif %}
+    </div>
+
+    {% if has_pdf %}
+        <iframe class="viewer-frame" src="{{ pdf_url }}#toolbar=1&navpanes=0" title="PDF preview"></iframe>
+    {% else %}
+        <div class="notice">
+            PDF-preview недоступний. Для точного перегляду встановіть LibreOffice або задайте шлях у SLS_LIBREOFFICE_PATH. Нижче показано спрощений HTML-перегляд; фінальний документ залишається у DOCX.
+        </div>
+        <div class="fallback">{{ fallback_html|safe }}</div>
+    {% endif %}
+</div>
+</body>
+</html>

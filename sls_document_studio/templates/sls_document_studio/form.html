@@ -1,0 +1,120 @@
+{% extends "sls_document_studio/base.html" %}
+{% block title %}{{ scenario.title }}{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>{{ scenario.title }}</h2>
+    <p class="engine-note">Metadata schema {{ metadata.schema }} · сценарій {{ scenario.document.version }} · {{ scenario.document.category }}. Форма, джерела, автозаповнення, workflow, output і збереження описані декларативно.</p>
+    {% if source_obj %}<div class="selected"><b>Джерело SLS:</b><br>{{ source_label }}</div>{% endif %}
+</div>
+<div class="card no-print">
+    <h2>Пошук / зміна джерела</h2>
+    <form method="get" class="row">
+        <div class="field">{{ search_form.object_type.label_tag }}{{ search_form.object_type }}</div>
+        <div class="field">{{ search_form.q.label_tag }}{{ search_form.q }}</div>
+        <button class="btn" type="submit">Шукати</button>
+    </form>
+    {% if results %}<h3>Результати</h3>{% for item in results %}<div class="result"><div><span class="badge">{{ item.object_type }}</span><br><b>{{ item.label }}</b></div><a class="btn white" href="{% url 'sls_document_studio_start' scenario_code %}?object_type={{ item.object_type }}&object_id={{ item.object_id }}">Вибрати і автозаповнити</a></div>{% endfor %}{% endif %}
+</div>
+<form method="post" enctype="multipart/form-data" class="card" id="scenario-form">
+    {% csrf_token %}
+    <input type="hidden" name="object_type" value="{{ object_type }}">
+    <input type="hidden" name="object_id" value="{{ object_id }}">
+    <h2>Анкета документа</h2>
+    <p class="engine-note">Поля з даними SLS вже заповнені. Умовні секції показуються автоматично; повторювані блоки можна додавати без зміни Python-коду.</p>
+    {% for group in form.grouped_fields %}
+        <section class="group scenario-group" data-visible-if="{{ group.visible_if }}">
+            <div class="group-title">{{ group.title }}</div>
+            {% if group.description %}<p class="hint">{{ group.description }}</p>{% endif %}
+            <div class="form-grid">
+                {% for item in group.fields %}
+                    {% if item.is_hidden %}
+                        {{ item.field }}
+                    {% elif item.is_repeater %}
+                        <div class="cell" style="grid-column:1/-1" data-visible-if="{{ item.meta.visible_if }}">
+                            <div class="field">
+                                <label>{{ item.meta.label }}{% if item.meta.required %} *{% endif %}</label>
+                                {{ item.field }}
+                                <div class="sls-repeater" data-field="{{ item.meta.key }}" data-schema='{{ item.schema_json|escapejs }}'></div>
+                                <button type="button" class="btn white repeater-add" data-target="{{ item.meta.key }}">+ Додати рядок</button>
+                                {% if item.field.errors %}<div style="color:#b91c1c">{{ item.field.errors }}</div>{% endif %}
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="cell" data-visible-if="{{ item.meta.visible_if }}">
+                            <div class="field">{{ item.field.label_tag }}{{ item.field }}
+                                {% if item.meta.autofill %}<div class="hint">Автозаповнення: {{ item.meta.autofill|join:", " }}</div>{% endif %}
+                                {% if item.field.help_text %}<div class="hint">{{ item.field.help_text }}</div>{% endif %}
+                                {% if item.field.errors %}<div style="color:#b91c1c">{{ item.field.errors }}</div>{% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endfor %}
+    {% if form.non_field_errors %}<div style="color:#b91c1c">{{ form.non_field_errors }}</div>{% endif %}
+    {% if can_preview %}<button class="btn gold" name="action" value="preview" type="submit">Створити preview DOCX</button>{% endif %}
+    {% if can_save_docx %}<button class="btn green" name="action" value="save_docx" type="submit">{{ scenario.ui.submit_label|default:"Згенерувати фінальний DOCX" }}</button>{% endif %}
+</form>
+<script>
+(function(){
+  function val(key){
+    const el=document.querySelector('[name="'+key+'"]');
+    if(!el) return '';
+    if(el.type==='checkbox') return el.checked;
+    return el.value;
+  }
+  function visible(expr){
+    if(!expr) return true;
+    expr=expr.trim();
+    let m=expr.match(/^([\w.]+)\s*(==|!=|truthy|falsy)?\s*(.*)$/);
+    if(!m) return true;
+    let actual=val(m[1]), op=m[2]||'truthy', expected=(m[3]||'').trim().replace(/^['"]|['"]$/g,'');
+    if(expected==='true') expected=true; if(expected==='false') expected=false;
+    if(op==='truthy') return !!actual;
+    if(op==='falsy') return !actual;
+    if(op==='==') return String(actual)===String(expected);
+    if(op==='!=') return String(actual)!==String(expected);
+    return true;
+  }
+
+  function renderRepeater(container){
+    const key=container.dataset.field, hidden=document.querySelector('[name="'+key+'"]');
+    let schema=[]; try{ schema=JSON.parse(container.dataset.schema||'[]'); }catch(e){}
+    let rows=[]; try{ rows=JSON.parse(hidden.value||'[]'); }catch(e){}
+    function sync(){
+      rows=[...container.querySelectorAll('.repeater-row')].map(row=>{
+        const obj={}; row.querySelectorAll('[data-subkey]').forEach(input=>obj[input.dataset.subkey]=input.value); return obj;
+      }); hidden.value=JSON.stringify(rows);
+    }
+    function addRow(data={}){
+      const row=document.createElement('div'); row.className='repeater-row card'; row.style.margin='8px 0';
+      schema.forEach(meta=>{
+        const wrap=document.createElement('div'); wrap.className='field';
+        const label=document.createElement('label'); label.textContent=(meta.label||meta.key)+(meta.required?' *':'');
+        const input=(meta.type==='textarea'||meta.type==='richtext')?document.createElement('textarea'):document.createElement('input');
+        if(input.tagName==='INPUT') input.type=meta.type==='date'?'date':'text';
+        input.dataset.subkey=meta.key; input.value=data[meta.key]||''; input.addEventListener('input',sync);
+        wrap.append(label,input); row.appendChild(wrap);
+      });
+      const remove=document.createElement('button'); remove.type='button'; remove.className='btn white'; remove.textContent='Видалити';
+      remove.onclick=()=>{row.remove();sync();}; row.appendChild(remove); container.appendChild(row); sync();
+    }
+    (rows.length?rows:[{}]).forEach(addRow);
+    const add=document.querySelector('.repeater-add[data-target="'+key+'"]'); if(add) add.onclick=()=>addRow({});
+  }
+  document.querySelectorAll('.sls-repeater').forEach(renderRepeater);
+
+  function refresh(){
+    document.querySelectorAll('[data-visible-if]').forEach(el=>{
+      const expr=el.dataset.visibleIf;
+      if(expr) el.style.display=visible(expr)?'':'none';
+    });
+  }
+  document.querySelectorAll('#scenario-form input,#scenario-form select,#scenario-form textarea').forEach(el=>{
+    el.addEventListener('change',refresh); el.addEventListener('input',refresh);
+  });
+  refresh();
+})();
+</script>
+{% endblock %}
