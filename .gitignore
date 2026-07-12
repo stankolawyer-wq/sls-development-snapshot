@@ -41,3 +41,13 @@ sls_document_engine/canonical_seed/
 Thumbs.db
 .vscode/
 .idea/
+
+# SLS temporary recovery and archived legacy UI
+document_scenarios_template_recovery_backup/
+sls_document_engine/_legacy_ui_archive/
+
+# Deferred external AI integration
+sls_document_engine/ai_provider.py
+sls_document_engine/ai_scenario_builder.py
+sls_document_engine/docx_semantic_service.py
+sls_document_engine/management/commands/check_sls_document_ai.py
