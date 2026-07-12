@@ -1,57 +1,45 @@
-# Sprint 5.5E — SLS Enterprise Formatting
+# SLS AI Legal Intelligence — Strict Object Schema Fix
 
-## Standard
+## Причина
+
+OpenAI strict Structured Outputs вимагає для кожного object schema:
+
+```python
+"additionalProperties": False
+```
+
+`next_actions[].payload` мав `additionalProperties=True`, тому OpenAI відхиляв
+`legal_case_analysis`.
+
+## Виправлення
+
+Payload AI-пропозиції тепер має фіксовану структуру:
+
+```json
+{
+  "case_id": "25",
+  "title": "Перевірити матеріали справи",
+  "description": "..."
+}
+```
+
+## Замінити
 
 ```text
-4632.4800000000 -> 4 632,48 грн
-12000.00        -> 12 000 грн
-0.00            -> 0 грн
-89.0000         -> 89 %
-10.5000         -> 10,5 %
-11:30:47        -> 11:30
-2026-07-12      -> 12.07.2026
+sls_ai_core/legal_intelligence/schemas.py
+sls_ai_core/tests/test_legal_strict_object_schema.py
 ```
 
-Formatting changes presentation only. Database values are not modified.
+Міграції не потрібні.
 
-## Install
-
-Copy into the CRM root:
-
-```text
-dashboard/templatetags/__init__.py
-dashboard/templatetags/sls_format.py
-dashboard/tests_formatting.py
-tools/apply_sls_enterprise_formatting.ps1
-```
-
-Run:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\tools\apply_sls_enterprise_formatting.ps1
-```
-
-## Verify
+## Перевірка
 
 ```powershell
 python manage.py check
-python manage.py test dashboard.tests_formatting
+python manage.py test sls_ai_core.tests
+python manage.py check_sls_ai_legal_intelligence --strict
+python manage.py check_sls_ai_platform --strict
 python manage.py runserver
 ```
 
-Check Dashboard:
-
-- court costs have no long decimal tail;
-- money has at most two kopeck digits;
-- whole hryvnias do not show `,00`;
-- percentages have no insignificant zeroes;
-- all times are `HH:MM`, e.g. `11:30`;
-- the browser clock has no seconds.
-
-## Git
-
-```bash
-git add .
-git commit -m "Sprint 5.5E Enterprise formatting"
-git push origin main
-```
+Після цього повторити OpenAI-аналіз справи.

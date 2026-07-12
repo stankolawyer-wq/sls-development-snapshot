@@ -1,4 +1,4 @@
-﻿{% load static sls_format %}
+{% load static sls_format %}
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -6,6 +6,7 @@
     <title>{{ system_name }}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{% static 'sls/css/sls-ui.css' %}">
+  <link rel="stylesheet" href="{% static 'sls_ai_core/dashboard_ai_buttons.css' %}?v=1.0">
 </head>
 <body class="sls-dashboard-page sls-dashboard-v2 sls-dashboard-final">
     <header class="sls-dashboard-hero sls-dashboard-hero-compact">
@@ -30,7 +31,17 @@
             <a href="/admin/calendar_events/calendarevent/">📅 Календар</a>
             <a href="/admin/payments/payment/">💰 Фінанси</a>
             <a href="/admin/tasks/task/">✅ Завдання</a>
-        </nav>
+                <span class="sls-ai-nav-group">
+  <a class="sls-ai-nav-button sls-ai-assistant-button" href="/ai/" title="Загальний AI Workspace">
+    <span class="sls-ai-nav-icon">✦</span>
+    <span class="sls-ai-nav-label">AI Assistant<small>Workspace</small></span>
+  </a>
+  <a class="sls-ai-nav-button sls-ai-legal-button" href="/ai/legal/" title="Аналіз судових справ">
+    <span class="sls-ai-nav-icon">§</span>
+    <span class="sls-ai-nav-label">AI Legal<small>Case Intelligence</small></span>
+  </a>
+</span>
+</nav>
     </header>
 
     <section class="sls-dashboard-global-search-strip">

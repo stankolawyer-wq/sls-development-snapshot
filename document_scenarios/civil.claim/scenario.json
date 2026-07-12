@@ -1,0 +1,186 @@
+{
+  "code": "civil.claim",
+  "schema": "1.0",
+  "document": {
+    "id": "civil.claim",
+    "title": "ПОЗОВНА ЗАЯВА",
+    "category": "legal",
+    "description": "Локальний Mock-аналіз без зовнішньої передачі даних.",
+    "version": "1.0",
+    "template": "civil.claim/template.docx",
+    "output_title": "ПОЗОВНА ЗАЯВА",
+    "language": "uk",
+    "jurisdiction": "ukraine",
+    "status": "draft",
+    "author": "Адвокатське бюро Юрія Станька",
+    "tags": [
+      "ai-document-intelligence"
+    ],
+    "active": false
+  },
+  "sources": {
+    "allowed": [
+      "case",
+      "client",
+      "contract",
+      "service"
+    ],
+    "required": false,
+    "priority": [
+      "case",
+      "client",
+      "contract",
+      "service",
+      "manual"
+    ],
+    "allow_manual": true
+  },
+  "groups": [
+    {
+      "key": "group_1",
+      "title": "Реквізити",
+      "description": "",
+      "visible_if": "",
+      "fields": [
+        {
+          "key": "document.date",
+          "name": "document.date",
+          "marker": "{{document.date}}",
+          "label": "Дата",
+          "type": "date",
+          "required": true,
+          "editable": true,
+          "show_in_workspace": true,
+          "autofill": [],
+          "validation": {},
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "help_text": "Виявлено локальним Mock Analyzer. Потребує перевірки адвокатом.",
+          "ai_confidence": 0.74,
+          "ai_source_type": "manual"
+        },
+        {
+          "key": "case.claimant_name",
+          "name": "case.claimant_name",
+          "marker": "{{case.claimant_name}}",
+          "label": "Позивач",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "show_in_workspace": true,
+          "autofill": [
+            "case.claimant_name"
+          ],
+          "validation": {},
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "help_text": "Виявлено локальним Mock Analyzer. Потребує перевірки адвокатом.",
+          "ai_confidence": 0.7,
+          "ai_source_type": "sls"
+        },
+        {
+          "key": "court.name",
+          "name": "court.name",
+          "marker": "{{court.name}}",
+          "label": "Найменування суду",
+          "type": "text",
+          "required": true,
+          "editable": true,
+          "show_in_workspace": true,
+          "autofill": [
+            "court.name"
+          ],
+          "validation": {},
+          "visible_if": "",
+          "readonly_when_autofilled": false,
+          "help_text": "Виявлено локальним Mock Analyzer. Потребує перевірки адвокатом.",
+          "ai_confidence": 0.78,
+          "ai_source_type": "sls"
+        }
+      ]
+    }
+  ],
+  "render": {
+    "computed": [],
+    "scalars": {
+      "{{document.date}}": {
+        "field": "document.date",
+        "required": true
+      },
+      "{{case.claimant_name}}": {
+        "field": "case.claimant_name",
+        "required": true
+      },
+      "{{court.name}}": {
+        "field": "court.name",
+        "required": true
+      }
+    },
+    "blocks": [],
+    "conditionals": []
+  },
+  "validation": {
+    "rules": []
+  },
+  "ui": {
+    "menu_title": "ПОЗОВНА ЗАЯВА",
+    "submit_label": "Згенерувати фінальний DOCX",
+    "show_metadata": false,
+    "show_source_summary": true,
+    "layout": "sections"
+  },
+  "output": {
+    "formats": [
+      "docx",
+      "pdf"
+    ],
+    "primary": "docx",
+    "auto_pdf": true,
+    "viewer": true,
+    "print": true,
+    "download_docx": true,
+    "download_pdf": true,
+    "open_after_generate": true,
+    "filename": "ПОЗОВНА ЗАЯВА"
+  },
+  "storage": {
+    "strategy": "source_generated_documents",
+    "folder_name": "13_Згенеровані документи",
+    "fallback_folder": "generated_documents",
+    "preview_subfolder": "_preview",
+    "overwrite": false,
+    "versioning": true
+  },
+  "workflow": {
+    "actions": [
+      "preview",
+      "save_docx"
+    ],
+    "default_action": "save_docx",
+    "require_validation": true,
+    "confirm_before_save": false,
+    "preview": true,
+    "generate": true,
+    "open_viewer": true,
+    "save_to_source": true,
+    "create_version": true
+  },
+  "permissions": {
+    "roles": [],
+    "actions": {},
+    "deny_by_default": false
+  },
+  "history": {
+    "enabled": true,
+    "save_versions": true,
+    "audit": true,
+    "retain": 0,
+    "keep_versions": true
+  },
+  "ai": {
+    "enabled": true,
+    "generated": true,
+    "provider": "mock",
+    "model": "mock-enterprise-1.0"
+  }
+}

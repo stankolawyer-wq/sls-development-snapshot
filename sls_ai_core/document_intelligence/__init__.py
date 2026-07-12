@@ -1,0 +1,1 @@
+from .pipeline import document_intelligence_pipeline

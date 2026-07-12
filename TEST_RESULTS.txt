@@ -1,6 +1,19 @@
-dashboard/templatetags/sls_format.py: py_compile + AST OK
-dashboard/tests_formatting.py: py_compile + AST OK
-Money formatting smoke test: OK
-Percentage formatting smoke test: OK
-Time HH:MM smoke test: OK
-Date DD.MM.YYYY smoke test: OK
+sls_ai_core/instructions/workspace_final.py: py_compile + AST OK
+sls_ai_core/management/commands/check_sls_ai_platform.py: py_compile + AST OK
+sls_ai_core/management/commands/configure_sls_openai.py: py_compile + AST OK
+sls_ai_core/providers/openai_provider.py: py_compile + AST OK
+sls_ai_core/tests/test_openai_provider.py: py_compile + AST OK
+sls_ai_core/tests/test_workspace_final.py: py_compile + AST OK
+sls_ai_core/workspace_final/__init__.py: py_compile + AST OK
+sls_ai_core/workspace_final/context_search.py: py_compile + AST OK
+sls_ai_core/workspace_final/views.py: py_compile + AST OK
+sls_ai_core/static/sls_ai_core/workspace_final.js: node --check OK
+Responses API contract: OK
+Structured Outputs contract: OK
+store=false contract: OK
+Environment-only API key: OK
+No visible object ID: OK
+Human-readable context picker: OK
+External transfer confirmation: OK
+Usage audit contract: OK
+Full acceptance command: OK

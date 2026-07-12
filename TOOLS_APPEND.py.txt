@@ -1,0 +1,14 @@
+
+from sls_ai_core.legal_intelligence.actions import (
+    execute_create_task,
+    preview_create_task,
+)
+
+tool_registry.register(AITool(
+    code="legal.create_task_proposal",
+    title="Створити задачу",
+    description="Створює задачу SLS лише після підтвердження користувача.",
+    execute=execute_create_task,
+    requires_approval=True,
+    read_only=False,
+))

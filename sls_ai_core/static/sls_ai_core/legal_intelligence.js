@@ -1,0 +1,9 @@
+(()=>{"use strict";
+const app=document.getElementById("legal-workspace"),query=document.getElementById("case-query"),results=document.getElementById("case-results"),selected=document.getElementById("selected-case-id"),status=document.getElementById("legal-status");
+const csrf=()=>document.cookie.split("; ").find(x=>x.startsWith("csrftoken="))?.split("=")[1]||"";
+let timer=null;
+query.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(async()=>{const r=await fetch(`${app.dataset.searchUrl}?q=${encodeURIComponent(query.value)}`),d=await r.json();results.innerHTML="";for(const item of d.results||[]){const b=document.createElement("button");b.type="button";b.textContent=item.label;b.onclick=()=>{selected.value=item.id;query.value=item.label;results.innerHTML="";};results.appendChild(b)}},250)});
+async function run(url){if(!selected.value){status.textContent="Оберіть справу.";return}status.textContent="AI-аналіз виконується…";try{const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","X-CSRFToken":csrf()},body:JSON.stringify({case_id:selected.value,provider:document.getElementById("provider").value,query:document.getElementById("analysis-query").value})});const text=await r.text();let d;try{d=JSON.parse(text)}catch{throw new Error(text.slice(0,500))}if(!r.ok||d.ok===false)throw new Error(d.message||`HTTP ${r.status}`);location.href=d.detail_url}catch(e){status.textContent="Помилка: "+e.message}}
+document.getElementById("analyze-case").onclick=()=>run(app.dataset.caseUrl);
+document.getElementById("analyze-evidence").onclick=()=>run(app.dataset.evidenceUrl);
+})();

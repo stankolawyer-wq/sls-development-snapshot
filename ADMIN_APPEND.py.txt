@@ -1,0 +1,26 @@
+
+from .models import AIKnowledgeChunk, AILegalAnalysis
+
+
+@admin.register(AIKnowledgeChunk)
+class AIKnowledgeChunkAdmin(admin.ModelAdmin):
+    list_display = (
+        "title", "source_type", "effective_date",
+        "is_active", "updated_at",
+    )
+    list_filter = ("source_type", "is_active")
+    search_fields = ("title", "content", "source_reference")
+
+
+@admin.register(AILegalAnalysis)
+class AILegalAnalysisAdmin(admin.ModelAdmin):
+    list_display = (
+        "created_at", "analysis_type", "case_object_id",
+        "provider_code", "model_name", "status", "user",
+    )
+    list_filter = ("analysis_type", "status", "provider_code")
+    search_fields = ("case_object_id", "error_message")
+    readonly_fields = (
+        "context_json", "knowledge_json", "result_json",
+        "usage_json", "created_at", "updated_at",
+    )

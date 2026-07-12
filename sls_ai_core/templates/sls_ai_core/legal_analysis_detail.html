@@ -1,0 +1,117 @@
+{% load static %}
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Legal Analysis</title>
+  <link rel="stylesheet" href="{% static 'sls_ai_core/legal_intelligence.css' %}?v=1.2">
+  <link rel="stylesheet" href="{% static 'sls_ai_core/legal_intelligence_role_stage.css' %}?v=1.0">
+</head>
+<body>
+<div class="li-shell" id="legal-detail">
+  <header class="li-hero">
+    <div>
+      <span>{{ item.get_analysis_type_display|upper }}</span>
+      <h1>Справа ID {{ item.case_object_id }}</h1>
+      <p>{{ item.provider_code }} · {{ item.model_name }}</p>
+    </div>
+    <a href="{% url 'sls_ai_core:sls_ai_legal:workspace' %}">← Legal Workspace</a>
+  </header>
+
+  {% if item.analysis_type == "evidence" %}
+  <section class="li-card">
+    <h2>Матриця доказів</h2>
+    <p>{{ result.summary }}</p>
+    <div class="li-evidence">
+      {% for row in result.rows %}
+      <article>
+        <h3>{{ row.circumstance }}</h3>
+        <p><b>Доказ:</b> {{ row.evidence }}</p>
+        <p><b>Джерело:</b> {{ row.source }}</p>
+        <p><b>Сила:</b> {{ row.strength }}</p>
+        <p><b>Прогалина:</b> {{ row.gap }}</p>
+        <p><b>Дія:</b> {{ row.recommended_action }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% else %}
+  <section class="li-summary">
+    <article class="li-card">
+      <h2>Резюме</h2>
+      <p>{{ result.summary }}</p>
+      <div class="li-case-semantics">
+        <div>
+          <span>Процесуальна роль</span>
+          <strong>{{ result.procedural_role|default:"Не визначено" }}</strong>
+        </div>
+        <div>
+          <span>Стадія справи</span>
+          <strong>{{ result.current_stage|default:"Не визначено" }}</strong>
+        </div>
+      </div>
+    </article>
+    <article class="li-card">
+      <h2>Позиції сторін</h2>
+      <p><b>Клієнт:</b> {{ result.client_position }}</p>
+      <p><b>Опонент:</b> {{ result.opponent_position }}</p>
+    </article>
+  </section>
+
+  <section class="li-triple">
+    <article class="li-card">
+      <h2>Ключові факти</h2>
+      {% for row in result.key_facts %}
+        <div class="li-row"><b>{{ row.fact }}</b><small>{{ row.source }} · {{ row.confidence }}</small></div>
+      {% empty %}<p>Не визначено.</p>{% endfor %}
+    </article>
+    <article class="li-card">
+      <h2>Ризики</h2>
+      {% for row in result.risks %}
+        <div class="li-row"><b>{{ row.risk }} · {{ row.level }}</b><span>{{ row.reason }}</span><small>{{ row.mitigation }}</small></div>
+      {% empty %}<p>Не визначено.</p>{% endfor %}
+    </article>
+    <article class="li-card">
+      <h2>Прогалини доказів</h2>
+      {% for row in result.evidence_gaps %}
+        <div class="li-row"><b>{{ row.circumstance }}</b><span>{{ row.missing_evidence }}</span><small>{{ row.recommended_action }}</small></div>
+      {% empty %}<p>Не визначено.</p>{% endfor %}
+    </article>
+  </section>
+
+  <section class="li-card">
+    <h2>Хронологія</h2>
+    {% for row in result.chronology %}
+      <div class="li-timeline"><b>{{ row.date }}</b><span>{{ row.event }}</span><small>{{ row.source }}</small></div>
+    {% empty %}<p>Подій не визначено.</p>{% endfor %}
+  </section>
+
+  <section class="li-card">
+    <h2>AI-пропозиції дій</h2>
+    {% for proposal in proposals %}
+      <article class="li-proposal" data-id="{{ proposal.id }}"
+       data-approve-url="{% url 'sls_ai_core:sls_ai_legal:proposal_approve' proposal.id %}"
+       data-reject-url="{% url 'sls_ai_core:sls_ai_legal:proposal_reject' proposal.id %}"
+       data-execute-url="{% url 'sls_ai_core:sls_ai_legal:proposal_execute' proposal.id %}">
+        <div>
+          <b>{{ proposal.title }}</b>
+          <p>{{ proposal.description }}</p>
+          <small>{{ proposal.get_status_display }}</small>
+        </div>
+        <div class="li-proposal-actions">
+          {% if proposal.status == "proposed" %}
+          <button data-action="approve">Підтвердити</button>
+          <button data-action="reject" class="secondary">Відхилити</button>
+          {% elif proposal.status == "approved" %}
+          <button data-action="execute">Виконати</button>
+          {% endif %}
+        </div>
+      </article>
+    {% empty %}<p>Пропозицій немає.</p>{% endfor %}
+  </section>
+  {% endif %}
+</div>
+<script src="{% static 'sls_ai_core/legal_actions.js' %}?v=1.1"></script>
+</body>
+</html>

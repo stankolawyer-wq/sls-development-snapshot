@@ -1,0 +1,1 @@
+from .pipeline import legal_intelligence_pipeline

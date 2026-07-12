@@ -1,0 +1,96 @@
+{% load static %}
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Document Review</title>
+  <link rel="stylesheet" href="{% static 'sls_ai_core/document_intelligence.css' %}?v=1.1">
+</head>
+<body>
+<div class="di-shell" id="di-review"
+ data-build-url="{% url 'sls_ai_core:document_intelligence_build' item.id %}">
+  <header class="di-hero">
+    <div>
+      <span>AI DOCUMENT REVIEW</span>
+      <h1>{{ item.original_filename }}</h1>
+      <p>{{ analysis.document.type_label }} · Provider: {{ item.provider_code }}</p>
+    </div>
+    <a href="{% url 'sls_ai_core:document_intelligence_home' %}">← Назад</a>
+  </header>
+
+  <section class="di-stats">
+    <div><b>{{ variables|length }}</b><span>Змінні поля</span></div>
+    <div><b>{{ quality.score|default:"0" }}</b><span>Quality</span></div>
+    <div><b>{{ quality.low_confidence|default:"0" }}</b><span>Low confidence</span></div>
+    <div><b>{% if quality.ready_for_draft %}READY{% else %}BLOCKED{% endif %}</b><span>Draft Gate</span></div>
+  </section>
+
+  {% if quality.blocking_issues %}
+  <section class="di-alert error">
+    <h2>Draft scenario заблоковано</h2>
+    <ul>{% for issue in quality.blocking_issues %}<li>{{ issue }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if quality.warnings %}
+  <section class="di-alert warning">
+    <h2>Попередження</h2>
+    <ul>{% for warning in quality.warnings %}<li>{{ warning }}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  <section class="di-grid">
+    <div class="di-card">
+      <label>Назва<input id="di-title" value="{{ analysis.document.title|escape }}"></label>
+      <label>Код<input id="di-code" value="{{ analysis.document.type_code|escape }}"></label>
+      <label>Категорія<input id="di-category" value="{{ analysis.document.category|escape }}"></label>
+      <button id="di-build" type="button" {% if not quality.ready_for_draft %}disabled{% endif %}>
+        Створити draft scenario
+      </button>
+      <div id="di-build-status"></div>
+    </div>
+
+    <div class="di-card">
+      <h2>Знайдені поля</h2>
+      {% if variables %}
+      <div class="di-table">
+        <div class="head">
+          <span>Фрагмент</span><span>Marker</span><span>Source</span><span>Confidence</span>
+        </div>
+        {% for field in variables %}
+        <div>
+          <span>{{ field.exact_text }}</span>
+          <code>{{ field.marker }}</code>
+          <span>{{ field.source_path }}</span>
+          <b class="{% if field.confidence < 0.8 %}low{% endif %}">{{ field.confidence }}</b>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="di-empty">
+        <h3>Mock Provider не знайшов змінних полів</h3>
+        <p>
+          Це означає, що документ не містить реквізитів у формах, які підтримує
+          локальний pattern-based аналізатор. Це не помилка DOCX.
+        </p>
+        <p>
+          Для повного семантичного визначення змінних потрібен реальний AI provider.
+          Для локального повторного тесту використайте DOCX із рядком
+          <code>Справа № 444/2147/26</code>.
+        </p>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {{ analysis|json_script:"analysis-json" }}
+</div>
+<script>
+window.SLS_ANALYSIS = JSON.parse(
+  document.getElementById("analysis-json").textContent
+);
+</script>
+<script src="{% static 'sls_ai_core/document_intelligence_review.js' %}?v=1.1"></script>
+</body>
+</html>

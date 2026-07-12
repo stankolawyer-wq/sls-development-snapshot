@@ -21,6 +21,7 @@ urlpatterns = [
     # Existing public routes remain unchanged through compatibility wrappers.
     path("document-engine/", include("sls_document_engine.urls")),
     path("file-platform/", include("sls_file_platform.urls")),
+    path("ai/", include("sls_ai_core.urls")),
 ]
 
 if settings.DEBUG:
@@ -29,3 +30,4 @@ if settings.DEBUG:
     urlpatterns += static("/client-files/", document_root=settings.SLS_CLIENTS_ROOT)
     urlpatterns += static("/document-templates/", document_root=settings.DOCUMENT_TEMPLATES_ROOT)
     urlpatterns += static("/case-files/", document_root=settings.CRM_CASES_ROOT)
+

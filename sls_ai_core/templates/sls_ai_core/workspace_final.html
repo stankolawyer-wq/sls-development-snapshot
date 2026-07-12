@@ -1,0 +1,161 @@
+{% load static %}
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SLS AI Assistant</title>
+  <link rel="stylesheet" href="{% static 'sls_ai_core/ai_core.css' %}?v=1.0">
+  <link rel="stylesheet" href="{% static 'sls_ai_core/workspace_final.css' %}?v=1.0">
+</head>
+<body>
+<div class="ai-shell" id="ai-workspace"
+ data-run-url="{% url 'sls_ai_core:api_run' %}"
+ data-context-search-url="{% url 'sls_ai_core:api_context_search' %}"
+ data-session-url-template="/ai/api/sessions/__ID__/"
+ data-health-url="{% url 'sls_ai_core:api_provider_health' %}">
+
+  <header class="ai-hero ai-final-hero">
+    <div>
+      <span>SLS AI PLATFORM · FINAL WORKSPACE</span>
+      <h1>AI Assistant</h1>
+      <p>Робочий діалог із контрольованим доступом до контексту SLS.</p>
+    </div>
+    <div id="provider-health" class="ai-health {% if provider_health.ok %}ok{% else %}bad{% endif %}">
+      <b>{{ provider_health.provider }}</b>
+      <span>{{ provider_health.message }}</span>
+    </div>
+  </header>
+
+  <nav class="ai-nav">
+    <a href="/">← Dashboard</a>
+    <a class="active" href="{% url 'sls_ai_core:workspace' %}">AI Assistant</a>
+    <a href="/ai/documents/">Document Intelligence</a>
+    <a href="/ai/legal/">Legal Intelligence</a>
+    {% if is_ai_admin %}
+      <a href="/admin/sls_ai_core/">AI Administration</a>
+    {% endif %}
+  </nav>
+
+  <main class="ai-layout ai-final-layout">
+    <aside class="ai-sidebar">
+      <div class="ai-sidebar-title">
+        <h2>Сесії</h2>
+        <button id="new-session" type="button">＋</button>
+      </div>
+      {% for session in sessions %}
+        <button class="ai-session" data-session-id="{{ session.id }}">
+          <b>{{ session.title }}</b>
+          <span>{{ session.updated_at|date:"d.m.Y H:i" }}</span>
+        </button>
+      {% empty %}
+        <p class="muted">Сесій ще немає.</p>
+      {% endfor %}
+
+      <h2>AI Platform</h2>
+      <div class="ai-capabilities">
+        <span>✓ OpenAI Provider</span>
+        <span>✓ Context Picker</span>
+        <span>✓ Document Intelligence</span>
+        <span>✓ Legal Intelligence</span>
+        <span>✓ Approval Layer</span>
+        <span>✓ Audit Log</span>
+      </div>
+    </aside>
+
+    <section class="ai-main">
+      <div id="mode-notice" class="ai-notice">
+        Оберіть provider і, за потреби, прикріпіть контекст SLS.
+      </div>
+
+      <div id="active-context" class="ai-active-context hidden">
+        <div>
+          <span id="active-context-type"></span>
+          <strong id="active-context-label"></strong>
+          <small id="active-context-meta"></small>
+        </div>
+        <button id="clear-context" type="button">×</button>
+      </div>
+
+      <div id="ai-messages" class="ai-messages">
+        <article class="ai-message assistant">
+          <div class="role">SLS AI</div>
+          <p>
+            Опишіть завдання звичайною мовою. Для роботи з конкретною справою,
+            клієнтом або документом знайдіть і прикріпіть контекст нижче.
+          </p>
+        </article>
+      </div>
+
+      <form id="ai-form" class="ai-composer">
+        <div class="ai-provider-row">
+          <label>AI provider
+            <select id="ai-provider">
+              {% for provider in providers %}
+                <option value="{{ provider.code }}"
+                 data-external="{% if provider.external %}1{% else %}0{% endif %}"
+                 {% if provider.code == selected_provider.code %}selected{% endif %}>
+                  {{ provider.title }}{% if provider.model %} · {{ provider.model }}{% endif %}
+                </option>
+              {% endfor %}
+            </select>
+          </label>
+        </div>
+
+        <div class="ai-context-picker">
+          <label>Контекст SLS
+            <select id="ai-context-scope">
+              <option value="none">Без контексту</option>
+              <option value="case">Судова справа</option>
+              <option value="client">Клієнт</option>
+              <option value="document">Документ</option>
+              <option value="contract">Договір</option>
+              <option value="service">Послуга</option>
+            </select>
+          </label>
+          <label id="context-search-wrap" class="hidden">Знайти
+            <input id="ai-context-search"
+             placeholder="Введіть ПІБ, номер справи або назву…"
+             autocomplete="off">
+          </label>
+          <div id="ai-context-results" class="ai-context-results"></div>
+        </div>
+
+        <textarea id="ai-prompt" rows="5"
+         placeholder="Наприклад: проаналізуй ризики у цій справі та визнач, яких доказів бракує…"></textarea>
+
+        <label id="external-consent" class="ai-external-consent hidden">
+          <input id="external-transfer-confirmed" type="checkbox">
+          <span>
+            Підтверджую передачу цього запиту та прикріпленого контексту
+            зовнішньому AI provider.
+          </span>
+        </label>
+
+        <div class="ai-composer-actions">
+          <span id="ai-status">Готово до роботи.</span>
+          <button id="send-button" type="submit">Надіслати</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="ai-audit">
+      <h2>Останні запити</h2>
+      {% for item in recent_requests %}
+        <div class="ai-request {{ item.status }}">
+          <b>{{ item.feature_code }}</b>
+          <span>{{ item.get_status_display }} · {{ item.created_at|date:"H:i" }}</span>
+          <small>{{ item.provider_code }} / {{ item.model_name }}</small>
+          {% if item.usage_total_units %}
+            <small>usage: {{ item.usage_total_units }}</small>
+          {% endif %}
+        </div>
+      {% empty %}
+        <p class="muted">Запитів ще немає.</p>
+      {% endfor %}
+    </aside>
+  </main>
+</div>
+<script src="{% static 'sls_ai_core/workspace_final.js' %}?v=1.0"></script>
+</body>
+</html>

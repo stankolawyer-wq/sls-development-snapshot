@@ -1,0 +1,67 @@
+{% load static %}
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Legal Intelligence — SLS</title>
+  <link rel="stylesheet" href="{% static 'sls_ai_core/legal_intelligence.css' %}?v=1.1">
+</head>
+<body>
+<div class="li-shell" id="legal-workspace"
+ data-search-url="{% url 'sls_ai_core:sls_ai_legal:case_search' %}"
+ data-case-url="{% url 'sls_ai_core:sls_ai_legal:analyze_case' %}"
+ data-evidence-url="{% url 'sls_ai_core:sls_ai_legal:analyze_evidence' %}">
+  <header class="li-hero">
+    <div>
+      <span>SLS AI LEGAL INTELLIGENCE · ENTERPRISE 1.0</span>
+      <h1>Legal Workspace</h1>
+      <p>Аналіз справи, хронологія, ризики, прогалини доказів і наступні дії.</p>
+    </div>
+    <a href="{% url 'sls_ai_core:workspace' %}">← AI Workspace</a>
+  </header>
+
+  <main class="li-grid">
+    <section class="li-card li-new">
+      <h2>Новий аналіз</h2>
+      <label>Знайти судову справу
+        <input id="case-query" placeholder="ПІБ, номер справи, предмет…">
+      </label>
+      <div id="case-results" class="li-results"></div>
+      <input id="selected-case-id" type="hidden">
+
+      <label>AI provider
+        <select id="provider">
+          <option value="mock">Mock — архітектурний тест</option>
+          <option value="openai">OpenAI — реальний AI</option>
+        </select>
+      </label>
+
+      <label>Фокус аналізу
+        <textarea id="analysis-query" rows="4" placeholder="Наприклад: оцінити слабкі місця доказування…"></textarea>
+      </label>
+
+      <div class="li-actions">
+        <button id="analyze-case">Аналіз справи</button>
+        <button id="analyze-evidence" class="secondary">Матриця доказів</button>
+      </div>
+      <div id="legal-status"></div>
+    </section>
+
+    <section class="li-card">
+      <h2>Останні результати</h2>
+      {% for item in analyses %}
+        <a class="li-analysis" href="{% url 'sls_ai_core:sls_ai_legal:analysis_detail' item.id %}">
+          <strong>{{ item.get_analysis_type_display }}</strong>
+          <span>Справа ID: {{ item.case_object_id }}</span>
+          <small>{{ item.provider_code }} · {{ item.created_at|date:"d.m.Y H:i" }}</small>
+        </a>
+      {% empty %}
+        <p>Аналізів ще немає.</p>
+      {% endfor %}
+    </section>
+  </main>
+</div>
+<script src="{% static 'sls_ai_core/legal_intelligence.js' %}?v=1.0"></script>
+</body>
+</html>

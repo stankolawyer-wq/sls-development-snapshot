@@ -1,0 +1,20 @@
+from .registry import AITool, tool_registry
+
+
+def _preview_context(payload):
+    return {
+        "ok": True,
+        "mode": "preview",
+        "context": payload.get("context") or {},
+        "message": "Контекст підготовлено без зміни даних SLS.",
+    }
+
+
+tool_registry.register(AITool(
+    code="foundation.preview_context",
+    title="Переглянути AI-контекст",
+    description="Показує структурований контекст без зовнішньої передачі даних.",
+    execute=_preview_context,
+    requires_approval=False,
+    read_only=True,
+))

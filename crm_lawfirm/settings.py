@@ -139,6 +139,7 @@ INSTALLED_APPS = [
     'references',
     'backup',
     'legal_services',
+    'sls_ai_core.apps.SlsAiCoreConfig',
 
     ]
 
@@ -169,3 +170,13 @@ X_FRAME_OPTIONS = "SAMEORIGIN"
 
 # Optional: SLS uses LibreOffice for DOCX -> PDF preview if available.
 SLS_LIBREOFFICE_PATH = r"C:\Program Files\LibreOffice\program\soffice.exe"
+
+# SLS AI Core Enterprise Foundation
+SLS_AI_DEFAULT_PROVIDER = "mock"
+SLS_AI_USE_PERMISSION = "sls_ai_core.use_ai_core"
+SLS_AI_EXTERNAL_TRANSFER_DEFAULT = False
+SLS_AI_RETENTION_DAYS = 90
+
+SLS_AI_DOCUMENT_MAX_CHARS = 120000
+SLS_AI_DOCUMENT_LOW_CONFIDENCE = 0.80
+SLS_AI_DOCUMENT_REQUIRE_REVIEW = True

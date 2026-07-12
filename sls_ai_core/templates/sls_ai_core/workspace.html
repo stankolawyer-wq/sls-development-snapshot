@@ -1,0 +1,108 @@
+{% load static %}
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SLS AI Core</title>
+  <link rel="stylesheet" href="{% static 'sls_ai_core/ai_core.css' %}?v=1.0">
+</head>
+<body>
+<div class="ai-shell" id="ai-workspace"
+ data-run-url="{% url 'sls_ai_core:api_run' %}"
+ data-health-url="{% url 'sls_ai_core:api_health' %}">
+  <header class="ai-hero">
+    <div>
+      <span>SLS AI CORE · ENTERPRISE FOUNDATION 1.0</span>
+      <h1>AI Workspace</h1>
+      <p>Єдиний контрольований AI-шар для всіх модулів SLS.</p>
+    </div>
+    <div class="ai-health {% if provider_health.ok %}ok{% else %}bad{% endif %}">
+      <b>{{ provider_health.provider }}</b>
+      <span>{{ provider_health.message }}</span>
+    </div>
+  </header>
+
+  <nav class="ai-nav">
+    <a href="/">← Dashboard</a>
+    <a class="active" href="{% url 'sls_ai_core:workspace' %}">AI Workspace</a>
+    <a href="{% url 'sls_ai_core:document_intelligence_home' %}">Document Intelligence</a>
+    {% if is_ai_admin %}<a href="/admin/sls_ai_core/">AI Administration</a>{% endif %}
+      <a href="/ai/legal/">Legal Intelligence</a>
+  </nav>
+
+  <main class="ai-layout">
+    <aside class="ai-sidebar">
+      <h2>Сесії</h2>
+      {% for session in sessions %}
+        <button class="ai-session" data-session-id="{{ session.id }}">
+          <b>{{ session.title }}</b>
+          <span>{{ session.updated_at|date:"d.m.Y H:i" }}</span>
+        </button>
+      {% empty %}
+        <p class="muted">Сесій ще немає.</p>
+      {% endfor %}
+
+      <h2>Foundation</h2>
+      <div class="ai-capabilities">
+        <span>✓ Gateway</span>
+        <span>✓ Mock Provider</span>
+        <span>✓ Context Engine</span>
+        <span>✓ Instruction Registry</span>
+        <span>✓ Approval Layer</span>
+        <span>✓ Audit Log</span>
+      </div>
+    </aside>
+
+    <section class="ai-main">
+      <div class="ai-notice">
+        <b>Безпечний режим:</b>
+        зараз використовується Mock Provider. Дані не передаються зовнішнім сервісам.
+      </div>
+
+      <div id="ai-messages" class="ai-messages">
+        <article class="ai-message assistant">
+          <div class="role">SLS AI</div>
+          <p>Foundation готовий. Введіть тестовий запит і, за потреби, оберіть контекст SLS.</p>
+        </article>
+      </div>
+
+      <form id="ai-form" class="ai-composer">
+        <div class="ai-context-row">
+          <label>Контекст
+            <select id="ai-context-scope">
+              <option value="none">Без контексту</option>
+              <option value="case">Судова справа</option>
+              <option value="client">Клієнт</option>
+              <option value="document">Документ</option>
+            </select>
+          </label>
+          <label>ID об’єкта
+            <input id="ai-context-id" placeholder="Наприклад: 12">
+          </label>
+        </div>
+        <textarea id="ai-prompt" rows="5" placeholder="Напишіть запит…"></textarea>
+        <div class="ai-composer-actions">
+          <span id="ai-status">Mock Provider готовий.</span>
+          <button type="submit">Надіслати</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="ai-audit">
+      <h2>Останні запити</h2>
+      {% for item in recent_requests %}
+        <div class="ai-request {{ item.status }}">
+          <b>{{ item.feature_code }}</b>
+          <span>{{ item.get_status_display }} · {{ item.created_at|date:"H:i" }}</span>
+          <small>{{ item.provider_code }} / {{ item.model_name }}</small>
+        </div>
+      {% empty %}
+        <p class="muted">Запитів ще немає.</p>
+      {% endfor %}
+    </aside>
+  </main>
+</div>
+<script src="{% static 'sls_ai_core/ai_core.js' %}?v=1.0"></script>
+</body>
+</html>

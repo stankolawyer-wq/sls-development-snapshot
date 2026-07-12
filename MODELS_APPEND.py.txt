@@ -1,0 +1,88 @@
+
+
+class AIKnowledgeChunk(models.Model):
+    SOURCE_INTERNAL = "internal"
+    SOURCE_LEGISLATION = "legislation"
+    SOURCE_CASE_LAW = "case_law"
+    SOURCE_TEMPLATE = "template"
+    SOURCE_CHOICES = [
+        (SOURCE_INTERNAL, "Внутрішня база"),
+        (SOURCE_LEGISLATION, "Законодавство"),
+        (SOURCE_CASE_LAW, "Судова практика"),
+        (SOURCE_TEMPLATE, "Шаблон/формулювання"),
+    ]
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    title = models.CharField(max_length=255)
+    content = models.TextField()
+    source_type = models.CharField(max_length=30, choices=SOURCE_CHOICES)
+    source_reference = models.CharField(max_length=500, blank=True)
+    effective_date = models.DateField(null=True, blank=True)
+    is_active = models.BooleanField(default=True, db_index=True)
+    metadata_json = models.JSONField(default=dict, blank=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="sls_ai_knowledge_chunks",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("source_type", "title")
+        verbose_name = "AI knowledge chunk"
+        verbose_name_plural = "AI knowledge chunks"
+
+    def __str__(self):
+        return self.title
+
+
+class AILegalAnalysis(models.Model):
+    TYPE_CASE = "case"
+    TYPE_EVIDENCE = "evidence"
+    TYPE_CHOICES = [
+        (TYPE_CASE, "Аналіз справи"),
+        (TYPE_EVIDENCE, "Матриця доказів"),
+    ]
+    STATUS_RUNNING = "running"
+    STATUS_READY = "ready"
+    STATUS_FAILED = "failed"
+    STATUS_CHOICES = [
+        (STATUS_RUNNING, "Виконується"),
+        (STATUS_READY, "Готово"),
+        (STATUS_FAILED, "Помилка"),
+    ]
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="sls_ai_legal_analyses",
+    )
+    case_object_id = models.CharField(max_length=100, db_index=True)
+    analysis_type = models.CharField(max_length=30, choices=TYPE_CHOICES)
+    provider_code = models.CharField(max_length=64, default="mock")
+    model_name = models.CharField(max_length=160, blank=True)
+    status = models.CharField(
+        max_length=24,
+        choices=STATUS_CHOICES,
+        default=STATUS_RUNNING,
+        db_index=True,
+    )
+    context_json = models.JSONField(default=dict, blank=True)
+    knowledge_json = models.JSONField(default=list, blank=True)
+    result_json = models.JSONField(default=dict, blank=True)
+    usage_json = models.JSONField(default=dict, blank=True)
+    error_message = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-created_at",)
+        verbose_name = "AI legal analysis"
+        verbose_name_plural = "AI legal analyses"
+
+    def __str__(self):
+        return f"{self.get_analysis_type_display()} · {self.case_object_id}"
