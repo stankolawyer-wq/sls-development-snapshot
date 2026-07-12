@@ -18,16 +18,13 @@
   },
   "sources": {
     "allowed": [
-      "case",
-      "client",
-      "contract",
-      "service"
+      "case"
     ],
+    "required": true,
     "priority": [
       "case",
       "manual"
     ],
-    "required": true,
     "allow_manual": true
   },
   "output": {

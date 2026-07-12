@@ -1,3 +1,5 @@
-documents_views.py: py_compile + AST OK
-documents_scenario_editor.html: unsafe lookup removed
-marker_count fallback contract: OK
+scenario_repository.py: py_compile + AST OK
+canonical_template contract: OK
+canonical locate priority: OK
+canonical upload storage: OK
+legacy read fallback retained: OK

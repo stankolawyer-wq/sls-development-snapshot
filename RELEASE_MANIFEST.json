@@ -1,0 +1,135 @@
+{
+  "release": "SLS Document Platform Enterprise 1.0 STABLE",
+  "files": [
+    {
+      "path": "FINAL_AUDIT.md",
+      "sha256": "4a9d9f9d02e11c03c50833feb709b084b85adaad51204e4210bc8f9638fa3b29",
+      "size": 1495
+    },
+    {
+      "path": "README_IMPLEMENTATION.md",
+      "sha256": "b0145dd43627e66c37f130c84457df6f73cd251e793cd667a50e7588f5766609",
+      "size": 1834
+    },
+    {
+      "path": "document_scenarios/civil.statement_absence_hearing/scenario.json",
+      "sha256": "f524fbf4ced9c6d0b0fa8ae852156f459a5fdb9c75ac9d14c0110955d7bc4b2f",
+      "size": 46497
+    },
+    {
+      "path": "sls_document_engine/context_mapping.py",
+      "sha256": "c3e224e1e7b2f280b03f02d25977708b4be74d3641145c68c65f11110db06958",
+      "size": 14925
+    },
+    {
+      "path": "sls_document_engine/context_provider.py",
+      "sha256": "a450fd396e718768b7fc7c0953e078389bf1755e96d0bbeda782d20643d36ae1",
+      "size": 16777
+    },
+    {
+      "path": "sls_document_engine/documents_views.py",
+      "sha256": "9de084a95e2bcbf32dd70545b84eacdf321acd7d92b6ffe4cedbe02d934181fe",
+      "size": 23527
+    },
+    {
+      "path": "sls_document_engine/management/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "sls_document_engine/management/commands/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": "sls_document_engine/management/commands/finalize_sls_document_platform_ui.py",
+      "sha256": "facd19993786a03f450a43a64d17955794fc2966cf7a52719c67aaa72e3115b1",
+      "size": 2001
+    },
+    {
+      "path": "sls_document_engine/static/sls_document_engine/document_workspace.css",
+      "sha256": "eb8f91fdb0e23d97acf657f5c0222fffa020f0c8492df99bbfd78857ce0f8141",
+      "size": 5402
+    },
+    {
+      "path": "sls_document_engine/static/sls_document_engine/document_workspace.js",
+      "sha256": "2ed499dfd311a52cbbdec2505dbf14df9190c6d062cbf24f3e22a1cc3fd0d35e",
+      "size": 8108
+    },
+    {
+      "path": "sls_document_engine/static/sls_document_engine/documents_builder.js",
+      "sha256": "37c901be936e1f441239f99cc758b71faef98ae874a13b92ef40cf56dcb6f493",
+      "size": 1363
+    },
+    {
+      "path": "sls_document_engine/static/sls_document_engine/documents_fields_editor.js",
+      "sha256": "0eb33afadf4c4dac467646b81fb7c1cd6ab8b0bad6dcb508d5cb8c201e92b2dc",
+      "size": 4681
+    },
+    {
+      "path": "sls_document_engine/static/sls_document_engine/documents_platform.css",
+      "sha256": "63b8e44837e769629a4d147c4f7c1194e904eb7b458c32a0d5c40f14ac5527be",
+      "size": 7936
+    },
+    {
+      "path": "sls_document_engine/static/sls_document_engine/documents_scenario_editor.js",
+      "sha256": "1b344a59b8928f5ecefdf6f8de93690afcb393c8e328e69b6793d324f6797868",
+      "size": 3900
+    },
+    {
+      "path": "sls_document_engine/templates/sls_document_engine/document_workspace.html",
+      "sha256": "afe3b6173e16fc4b9429f97a4eab7da8410279e467de58db2be9234dbeef4f6d",
+      "size": 4461
+    },
+    {
+      "path": "sls_document_engine/templates/sls_document_engine/documents_builder.html",
+      "sha256": "4a971e56290ac1d2e8f3e25b9f6d6718664c8103633d26765002b16558c9f370",
+      "size": 1732
+    },
+    {
+      "path": "sls_document_engine/templates/sls_document_engine/documents_fields_editor.html",
+      "sha256": "64201dfd83c6ddbf6b51a5423fe8907292a79712756080cabe1bd3d4546550c4",
+      "size": 1505
+    },
+    {
+      "path": "sls_document_engine/templates/sls_document_engine/documents_generated.html",
+      "sha256": "b16665af4d0245168d55cd59beedc2fa1c252a4e1c9f0c98de1910152f9519f2",
+      "size": 900
+    },
+    {
+      "path": "sls_document_engine/templates/sls_document_engine/documents_home.html",
+      "sha256": "b2f15abad8267ac7bd73f72ca485c505c86640a9f93ade09a24d52dd94db3576",
+      "size": 2872
+    },
+    {
+      "path": "sls_document_engine/templates/sls_document_engine/documents_library.html",
+      "sha256": "1d3d746c4328b74f5f4e29b1672520129f27d2539b16445fe4398b1b36be0533",
+      "size": 1219
+    },
+    {
+      "path": "sls_document_engine/templates/sls_document_engine/documents_scenario_editor.html",
+      "sha256": "8bde7bd96392195555800acd1c5feddd2cdc4d9122083b52c0789baa15d6d205",
+      "size": 6244
+    },
+    {
+      "path": "sls_document_engine/templates/sls_document_engine/documents_settings.html",
+      "sha256": "90abbc152849dab5bb9d5e64d8cc35059e07be42b12110939320ba2d82dd1c26",
+      "size": 1137
+    },
+    {
+      "path": "sls_document_engine/urls.py",
+      "sha256": "68f5277cfb414545a2571e3c02b61a20da57981dc53e939a60eb9657c6efe85e",
+      "size": 5115
+    },
+    {
+      "path": "sls_document_engine/workspace_views.py",
+      "sha256": "2c7ac34dd2fec3da119c14134b440cacb35648301940987a2c2d31e7303475ee",
+      "size": 13836
+    },
+    {
+      "path": "sls_document_studio/urls.py",
+      "sha256": "f4a8889ac8da499b805472ccec34e5751576f1b30cdaca8b4c0744f9e1f6a1be",
+      "size": 863
+    }
+  ]
+}
