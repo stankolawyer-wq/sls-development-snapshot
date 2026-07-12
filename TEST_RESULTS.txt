@@ -1,5 +1,6 @@
-scenario_repository.py: py_compile + AST OK
-canonical_template contract: OK
-canonical locate priority: OK
-canonical upload storage: OK
-legacy read fallback retained: OK
+dashboard/templatetags/sls_format.py: py_compile + AST OK
+dashboard/tests_formatting.py: py_compile + AST OK
+Money formatting smoke test: OK
+Percentage formatting smoke test: OK
+Time HH:MM smoke test: OK
+Date DD.MM.YYYY smoke test: OK

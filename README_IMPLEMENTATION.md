@@ -1,67 +1,57 @@
-# SLS Document Platform — Canonical Repository Fix
+# Sprint 5.5E — SLS Enterprise Formatting
 
-## Exact cause
-
-The repository root was correct:
+## Standard
 
 ```text
-document_scenarios/
+4632.4800000000 -> 4 632,48 грн
+12000.00        -> 12 000 грн
+0.00            -> 0 грн
+89.0000         -> 89 %
+10.5000         -> 10,5 %
+11:30:47        -> 11:30
+2026-07-12      -> 12.07.2026
 ```
 
-The scenarios were correct:
+Formatting changes presentation only. Database values are not modified.
+
+## Install
+
+Copy into the CRM root:
 
 ```text
-advocate_request/template.docx
-civil.statement_absence_hearing/template.docx
+dashboard/templatetags/__init__.py
+dashboard/templatetags/sls_format.py
+dashboard/tests_formatting.py
+tools/apply_sls_enterprise_formatting.ps1
 ```
 
-The DOCX files were physically present in:
+Run:
 
-```text
-document_scenarios/<scenario_code>/template.docx
-```
-
-But `ScenarioRepository.locate_template()` searched first in:
-
-```text
-document_scenarios/templates/<scenario_code>/template.docx
-```
-
-Therefore Platform Diagnostics reported both templates as missing.
-
-## Fixed
-
-- added `canonical_template(code)`;
-- canonical read path is now `document_scenarios/<code>/template.docx`;
-- uploaded DOCX files are now written to canonical storage;
-- locally generated DOCX templates are copied to canonical storage;
-- old `document_scenarios/templates/` and Studio locations remain read-only fallbacks;
-- no scenario JSON or DOCX needs to be moved again.
-
-## Replace
-
-```text
-sls_document_engine/scenario_repository.py
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\apply_sls_enterprise_formatting.ps1
 ```
 
 ## Verify
 
 ```powershell
 python manage.py check
-
-python manage.py shell -c "from sls_document_engine.scenario_repository import scenario_repository; print('ADV =', scenario_repository.canonical_template('advocate_request'), scenario_repository.canonical_template('advocate_request').exists()); print('CIVIL =', scenario_repository.canonical_template('civil.statement_absence_hearing'), scenario_repository.canonical_template('civil.statement_absence_hearing').exists())"
-
-python manage.py check_sls_document_platform --strict
-python manage.py check_sls_document_engine --strict
+python manage.py test dashboard.tests_formatting
+python manage.py runserver
 ```
 
-Expected:
+Check Dashboard:
 
-```text
-ADV = ...\document_scenarios\advocate_request\template.docx True
-CIVIL = ...\document_scenarios\civil.statement_absence_hearing\template.docx True
-Missing templates: 0
-Ready for generation: 2
-Ready for preview: 2
-Platform ready for Sprint 5.5C.
+- court costs have no long decimal tail;
+- money has at most two kopeck digits;
+- whole hryvnias do not show `,00`;
+- percentages have no insignificant zeroes;
+- all times are `HH:MM`, e.g. `11:30`;
+- the browser clock has no seconds.
+
+## Git
+
+```bash
+git add .
+git commit -m "Sprint 5.5E Enterprise formatting"
+git push origin main
 ```
